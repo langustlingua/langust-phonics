@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 5. Гласные среднего ряда — LANGUST PHONICS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a; --paper:#faf8f3; --paper-2:#ffffff;
+    --yellow:#ffdd45; --yellow-deep:#ffc700;
+    --purple:#6c3ce9; --purple-deep:#4a1fc4;
+    --pink:#ff4d80; --pink-deep:#ff7a5a;
+    --blue:#4c6fff; --green:#17a35a;
+    --line: rgba(10,10,10,.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--ink); font-family:'Manrope',sans-serif; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:560px; margin:0 auto; background:var(--paper-2); min-height:100vh;}
+  .display{font-family:'Archivo Black',sans-serif; text-transform:uppercase; line-height:.92;}
+
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:20px 22px 0;}
+  .logo-pill{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:800; letter-spacing:.08em; color:#fff; background:var(--ink); padding:8px 14px; border-radius:999px; text-decoration:none;}
+  .logo-pill span{opacity:.55;}
+  .back-pill{font-size:11px; font-weight:700; letter-spacing:.06em; border:1.5px solid var(--ink); padding:8px 16px; border-radius:999px; text-decoration:none; color:var(--ink);}
+
+  .lhero{padding:20px 22px 0;}
+  .lhero .crumb{font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--pink-deep); margin-bottom:8px;}
+  .lhero h1{font-size:clamp(28px,7.6vw,36px); letter-spacing:-.01em; margin-bottom:12px;}
+  .lhero .goal{font-size:14px; font-weight:600; color:#4a4a4a; line-height:1.55; max-width:420px; margin-bottom:16px;}
+  .meta-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .meta-chip{background:var(--paper); border:1.5px solid var(--ink); border-radius:10px; padding:8px 12px; font-size:11.5px; font-weight:800;}
+
+  .sound-nav{display:flex; gap:8px; padding:0 22px 4px; margin-top:16px;}
+  .sound-nav a{flex:1; text-align:center; font-family:'Archivo Black',sans-serif; font-size:14px; background:var(--paper); border:1.5px solid var(--ink); border-radius:12px; padding:10px 0; text-decoration:none; color:var(--ink);}
+
+  .section{padding:36px 22px 0;}
+  .section-eyebrow{font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#9a9a9a; margin-bottom:6px;}
+  .section h2{font-size:24px; letter-spacing:-.01em; margin-bottom:10px;}
+  .section h3.sub{font-size:15px; font-weight:800; margin:18px 0 8px;}
+  .section-underline{width:54px; height:5px; background:var(--blue); border-radius:99px; margin-bottom:16px;}
+  .body-text{font-size:13.5px; line-height:1.6; color:#3a3a3a; font-weight:500; margin-bottom:12px;}
+  .body-text b{color:var(--ink); font-weight:800;}
+
+  .callout{border-radius:14px; padding:14px 16px; margin:14px 0; font-size:13px; font-weight:600; line-height:1.5;}
+  .callout.yellow{background:var(--yellow); color:var(--ink);}
+  .callout.dark{background:var(--ink); color:#fff;}
+  .callout.blue{background:#eaf0ff; color:var(--purple-deep); border:1.5px solid var(--blue);}
+  .callout .tag{display:block; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; opacity:.7; margin-bottom:4px;}
+
+  .table-wrap{overflow-x:auto; margin:14px 0; border:1.5px solid var(--line); border-radius:14px;}
+  table{border-collapse:collapse; width:100%; font-size:12px; min-width:380px;}
+  thead th{background:var(--ink); color:#fff; text-align:left; padding:9px 12px; font-weight:800; text-transform:uppercase; letter-spacing:.02em; font-size:10.5px; white-space:nowrap;}
+  tbody td{padding:9px 12px; border-bottom:1px solid var(--line); font-weight:500; color:#3a3a3a; vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody td:first-child{font-weight:800; color:var(--ink); white-space:nowrap;}
+
+  .sound-card{border:2px solid var(--ink); border-radius:18px; padding:18px; margin-bottom:22px; scroll-margin-top:16px;}
+  .sound-head{display:flex; align-items:center; gap:12px; margin-bottom:12px;}
+  .sound-badge{font-family:'Archivo Black',sans-serif; font-size:16px; color:#fff; width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; flex:none; text-align:center; line-height:1.1;}
+  .sound-head h3{font-size:16px; font-weight:800; line-height:1.25;}
+  .sound-head p{font-size:11.5px; color:#9a9a9a; font-weight:700;}
+  .badge-tag{display:inline-block; margin-top:4px; font-size:9.5px; font-weight:800; text-transform:uppercase; background:var(--yellow); color:var(--ink); padding:3px 8px; border-radius:6px; letter-spacing:.03em;}
+
+  .steps{counter-reset:step; margin:12px 0;}
+  .steps div{counter-increment:step; display:flex; gap:10px; padding:6px 0; font-size:12.5px; font-weight:600; color:#3a3a3a; line-height:1.45;}
+  .steps div::before{content:counter(step); font-family:'Archivo Black',sans-serif; font-size:11px; color:#fff; background:var(--ink); width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none;}
+
+  .acc{border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; margin-top:12px;}
+  .acc[open]{border-color:var(--ink);}
+  .acc summary{list-style:none; display:flex; align-items:center; gap:12px; padding:13px 15px; cursor:pointer;}
+  .acc summary::-webkit-details-marker{display:none;}
+  .acc-title{flex:1; font-size:13px; font-weight:800;}
+  .acc-chevron{transition:transform .2s; color:#c9c9c9; flex:none;}
+  .acc[open] .acc-chevron{transform:rotate(180deg); color:var(--ink);}
+  .acc-body{padding:0 15px 15px 15px; font-size:12.5px; color:#4a4a4a; font-weight:500; line-height:1.55;}
+  .acc-body h4{font-size:12px; font-weight:800; color:var(--ink); margin:12px 0 6px; text-transform:uppercase; letter-spacing:.02em;}
+  .acc-body h4:first-child{margin-top:0;}
+
+  .checklist{list-style:none;}
+  .checklist li{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px; font-weight:600;}
+  .checklist li:last-child{border-bottom:none;}
+  .checklist li::before{content:"";width:18px; height:18px; border-radius:6px; border:2px solid var(--ink); flex:none; margin-top:1px;}
+
+  .term-row{display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); font-size:12.5px;}
+  .term-row:last-child{border-bottom:none;}
+  .term-row .ru{font-weight:800; width:44%;}
+  .term-row .en{font-weight:700; color:var(--purple-deep); width:30%;}
+  .term-row .ipa{color:#9a9a9a; font-weight:600; width:26%; text-align:right;}
+
+  .lesson-nav{display:flex; gap:10px; padding:36px 22px 40px;}
+  .lesson-nav a{flex:1; text-align:center; padding:14px; border-radius:12px; font-weight:800; font-size:12.5px; text-decoration:none;}
+  .lesson-nav .prev{border:1.5px solid var(--ink); color:var(--ink);}
+  .lesson-nav .next{background:var(--ink); color:#fff;}
+
+  .cta-band{margin:36px 22px 0; background:var(--yellow); border-radius:18px; padding:20px;}
+  .cta-band h3{font-family:'Archivo Black',sans-serif; font-size:18px; text-transform:uppercase; margin-bottom:10px;}
+
+  .qa-acc{border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; margin-bottom:10px;}
+  .qa-acc[open]{border-color:var(--ink);}
+  .qa-acc summary{list-style:none; display:flex; align-items:center; gap:12px; padding:13px 15px; cursor:pointer;}
+  .qa-acc summary::-webkit-details-marker{display:none;}
+  .qa-num{font-family:'Archivo Black',sans-serif; font-size:16px; width:24px; flex:none; color:#c9c9c9;}
+  .qa-acc[open] .qa-num{color:var(--pink-deep);}
+  .qa-title{flex:1; font-size:13px; font-weight:800;}
+  .qa-body{padding:0 15px 15px 51px; font-size:12.5px; color:#4a4a4a; font-weight:500; line-height:1.55;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="logo-pill" href="langust-phonics-landing.html">LANGUST <span>· PHONICS</span></a>
+    <a class="back-pill" href="langust-phonics-program.html">← Программа</a>
+  </div>
+
+  <div class="lhero">
+    <div class="crumb">Блок 2 · Гласные звуки · Урок 5 из 15</div>
+    <h1 class="display">СРЕДНИЕ<br>ГЛАСНЫЕ</h1>
+    <p class="goal">ʌ, ɜː/ɝ, ə — язык в центре рта. [ə] — самый частый звук в английском (около 30% всех звуков), а без него речь звучит неестественно.</p>
+    <div class="meta-row">
+      <div class="meta-chip">3 звука</div>
+      <div class="meta-chip">[ə] ≈ 30% звуков</div>
+      <div class="meta-chip">10 служебных слов</div>
+    </div>
+  </div>
+
+  <div class="sound-nav">
+    <a href="#s-a">ʌ</a><a href="#s-er">ɜː/ɝ</a><a href="#s-schwa">ə</a>
+  </div>
+
+  <!-- 5.1 -->
+  <div class="section">
+    <div class="section-eyebrow">5.1</div>
+    <h2>Что такое средние гласные</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">Язык не продвинут вперёд и не оттянут назад — он в центре рта.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Звук</th><th>Название</th><th>Примеры</th></tr></thead>
+      <tbody>
+        <tr><td>ʌ</td><td>Краткий открытый средний</td><td>cup, sun, love</td></tr>
+        <tr><td>ɜː / ɝ</td><td>Долгий средний (BrE / AmE)</td><td>bird, first, word</td></tr>
+        <tr><td>ə</td><td>Краткий нейтральный — самый частый!</td><td>about, teacher, computer</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout dark"><span class="tag">Почему это важно</span>[ə] встречается в каждом втором слове — без него речь звучит неестественно. [ʌ] отсутствует в русском. [ɜː]/[ɝ] — ключевое различие BrE/AmE.</div>
+  </div>
+
+  <!-- SOUND CARDS -->
+  <div class="section">
+
+    <div class="sound-card" id="s-a">
+      <div class="sound-head"><div class="sound-badge" style="background:var(--pink);">ʌ</div><div><h3>Звук [ʌ] — краткий «а» среднего ряда</h3><p>cup, sun, love</p></div></div>
+      <div class="table-wrap"><table>
+        <tbody>
+          <tr><td>Ряд</td><td>Средний (язык в центре)</td></tr>
+          <tr><td>Подъём</td><td>Низкий/открытый</td></tr>
+          <tr><td>Лабиализация</td><td>Нелабиализованный</td></tr>
+          <tr><td>Долгота</td><td>Краткий</td></tr>
+          <tr><td>Напряжённость</td><td>Ненапряжённый</td></tr>
+        </tbody>
+      </table></div>
+      <div class="steps">
+        <div>Губы нейтральны — не растягивайте, не округляйте</div>
+        <div>Держите язык в центре рта</div>
+        <div>Опустите язык низко, но не так низко, как для [ɑː]</div>
+        <div>Расслабьте язык</div>
+        <div>Произносите кратко</div>
+      </div>
+      <div class="callout blue"><span class="tag">Похоже на</span>Русский безударный «а» в слове «карандаш» (второй слог) — не на ударный «а» и не на «о».</div>
+      <div class="callout dark"><span class="tag">Типичные ошибки</span>Произносят как рус. «а» (сделайте звук более «средним», язык в центре, не сзади) · как рус. «о» (не округляйте губы) · путают с [æ]/[ɑː] (запомните: æ — передний, ɑː — задний, ʌ — средний).</div>
+      <details class="acc">
+        <summary><div class="acc-title">Упражнения на [ʌ]</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+        <div class="acc-body">
+          <h4>Слова</h4>
+          cup [kʌp] · sun [sʌn] · love [lʌv] · up [ʌp] · but [bʌt] · cut [kʌt] · fun [fʌn] · run [rʌn] · son [sʌn] · mother [ˈmʌðər]
+          <h4>Минимальные пары ʌ vs ɑː / æ</h4>
+          cup [kʌp] — car [kɑr] · cut [kʌt] — cart [kɑrt] · sun [sʌn] — star [stɑr]<br>
+          cut [kʌt] — cat [kæt] · but [bʌt] — bat [bæt] · fun [fʌn] — fan [fæn]
+          <h4>Скороговорки</h4>
+          A cup of tea, a cup of coffee, a cup of love.<br>My mother loves my brother.<br>The sun is up, but the cup is empty.
+        </div>
+      </details>
+    </div>
+
+    <div class="sound-card" id="s-er">
+      <div class="sound-head"><div class="sound-badge" style="background:var(--purple);">ɜː<br>ɝ</div><div><h3>Звук [ɜː] (BrE) / [ɝ] (AmE) — долгий средний</h3><p>bird, first, word <span class="badge-tag">В Global — с r</span></p></div></div>
+      <div class="table-wrap"><table>
+        <tbody>
+          <tr><td>Ряд</td><td>Средний (язык в центре)</td></tr>
+          <tr><td>Подъём</td><td>Средний</td></tr>
+          <tr><td>Лабиализация</td><td>Нелабиализованный</td></tr>
+          <tr><td>Долгота</td><td>Долгий</td></tr>
+          <tr><td>Напряжённость</td><td>Напряжённый</td></tr>
+        </tbody>
+      </table></div>
+      <div class="steps">
+        <div>Губы нейтральны</div>
+        <div>Держите язык в центре рта</div>
+        <div>Поднимите язык на среднюю высоту — между [iː] и [ɑː]</div>
+        <div>Напрягите язык</div>
+        <div>Произносите в 2 раза дольше, чем [ʌ]</div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Вариант</th><th>Произношение</th><th>Пример</th></tr></thead>
+        <tbody>
+          <tr><td>BrE</td><td>ɜː — без [r]</td><td>bird [bɜːd]</td></tr>
+          <tr><td>AmE</td><td>ɝ — с [r]</td><td>bird [bɝd]</td></tr>
+          <tr><td>Global</td><td>ɝ — с [r], как в AmE</td><td>bird [bɝd]</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout yellow"><span class="tag">Почему в Global берём [ɝ]</span>В русском [r] произносится во всех позициях — русским легче с ним. Плюс американский [ɝ] понятнее в мире, чем британский [ɜː].</div>
+      <div class="callout dark"><span class="tag">Типичные ошибки</span>Произносят как рус. «ё» (губы нейтральны, не округляйте) · пропускают [r] в конце в Global (добавляйте его, как в русском) · слишком кратко (растяните в 2 раза).</div>
+      <details class="acc">
+        <summary><div class="acc-title">Упражнения на [ɝ]</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+        <div class="acc-body">
+          <h4>Слова (Global, с ɝ)</h4>
+          bird [bɝd] · first [fɝst] · word [wɝd] · work [wɝk] · world [wɝld] · learn [lɝn] · turn [tɝn] · girl [ɡɝl] · her [hɝ] · early [ˈɝli]
+          <h4>Минимальные пары ɝ vs ʌ / ɔː</h4>
+          bird [bɝd] — bud [bʌd] · turn [tɝn] — ton [tʌn] · first [fɝst] — fuss [fʌs]<br>
+          word [wɝd] — ward [wɔrd] · bird [bɝd] — board [bɔrd]
+          <h4>Скороговорки</h4>
+          The early bird catches the worm.<br>First come, first served.<br>Her father works in the world's best firm.
+        </div>
+      </details>
+    </div>
+
+    <div class="sound-card" id="s-schwa">
+      <div class="sound-head"><div class="sound-badge" style="background:var(--green);">ə</div><div><h3>Звук [ə] — нейтральный, самый частый</h3><p>about, teacher, computer <span class="badge-tag">~30% всех звуков</span></p></div></div>
+      <div class="table-wrap"><table>
+        <tbody>
+          <tr><td>Ряд</td><td>Средний (язык в центре)</td></tr>
+          <tr><td>Подъём</td><td>Средний</td></tr>
+          <tr><td>Лабиализация</td><td>Нелабиализованный</td></tr>
+          <tr><td>Долгота</td><td>Очень краткий</td></tr>
+          <tr><td>Напряжённость</td><td>Полностью расслабленный</td></tr>
+        </tbody>
+      </table></div>
+      <div class="steps">
+        <div>Губы полностью нейтральны — никакого напряжения</div>
+        <div>Держите язык в центре, не двигайте</div>
+        <div>Расслабьте всё: язык, губы, челюсть</div>
+        <div>Произнесите — это самый короткий, слабый звук, почти выдох</div>
+      </div>
+      <div class="callout blue"><span class="tag">В русском есть похожее</span>Русский безударный «а» сохраняет часть качества «а». Английский [ə] — полностью нейтральный, не похож ни на один другой звук.</div>
+      <div class="callout dark"><span class="tag">Типичные ошибки</span>Произносят как рус. «а» (расслабьте максимально, звук должен быть очень слабым) · как «ы» (не напрягайте язык) · слишком чётко (сократите до почти выдоха) · не редуцируют служебные слова (используйте слабые формы в беглой речи).</div>
+
+      <h3 class="sub" style="margin-top:16px;">Где встречается [ə]</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Слово</th><th>Транскрипция</th><th>Где [ə]</th></tr></thead>
+        <tbody>
+          <tr><td>about</td><td>əˈbaʊt</td><td>первый слог</td></tr>
+          <tr><td>teacher</td><td>ˈtiːtʃər</td><td>второй слог</td></tr>
+          <tr><td>computer</td><td>kəmˈpjuːtər</td><td>1-й и 3-й слоги</td></tr>
+          <tr><td>today</td><td>təˈdeɪ</td><td>первый слог</td></tr>
+          <tr><td>again</td><td>əˈɡen</td><td>первый слог</td></tr>
+          <tr><td>student</td><td>ˈstjuːdənt</td><td>второй слог</td></tr>
+        </tbody>
+      </table></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Слово</th><th>Полная форма</th><th>Слабая форма</th></tr></thead>
+        <tbody>
+          <tr><td>a</td><td>eɪ</td><td>ə</td></tr>
+          <tr><td>the</td><td>ðiː (перед гласной)</td><td>ðə</td></tr>
+          <tr><td>to</td><td>tuː</td><td>tə</td></tr>
+          <tr><td>for</td><td>fɔːr</td><td>fər</td></tr>
+          <tr><td>of</td><td>ɒv</td><td>əv</td></tr>
+          <tr><td>and</td><td>ænd</td><td>ənd / ən</td></tr>
+          <tr><td>can</td><td>kæn</td><td>kən</td></tr>
+        </tbody>
+      </table></div>
+
+      <details class="acc">
+        <summary><div class="acc-title">Упражнения на [ə]</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+        <div class="acc-body">
+          <h4>Слова</h4>
+          about [əˈbaʊt] · again [əˈɡen] · teacher [ˈtiːtʃər] · student [ˈstjuːdənt] · mother [ˈmʌðər] · father [ˈfɑðər] · computer [kəmˈpjuːtər] · family [ˈfæməli] · today [təˈdeɪ] · tomorrow [təˈmɔroʊ]
+          <h4>Предложения со слабыми формами</h4>
+          I have a cup of tea. [aɪ hæv ə kʌp əv tiː]<br>
+          She is a student from Moscow. [ʃiː ɪz ə ˈstjuːdənt frəm ˈmɒskəʊ]<br>
+          I can do it for you. [aɪ kən duː ɪt fər juː]<br>
+          They live in a small flat. [ðeɪ lɪv ɪn ə smɔːl flæt]
+          <h4>Скороговорки</h4>
+          A cup of tea is good for me.<br>The teacher is in the classroom.<br>It's a matter of a minute.
+        </div>
+      </details>
+    </div>
+
+  </div>
+
+  <!-- 5.5 -->
+  <div class="section">
+    <div class="section-eyebrow">5.5</div>
+    <h2>Сравнительная таблица</h2>
+    <div class="section-underline"></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th></th><th>ʌ</th><th>ɜː / ɝ</th><th>ə</th></tr></thead>
+      <tbody>
+        <tr><td>Подъём</td><td>Низкий</td><td>Средний</td><td>Средний</td></tr>
+        <tr><td>Напряж.</td><td>Ненапр.</td><td>Напряжённый</td><td>Полностью расслаблен</td></tr>
+        <tr><td>Долгота</td><td>Краткий</td><td>Долгий</td><td>Очень краткий</td></tr>
+        <tr><td>Губы</td><td>Нейтральны</td><td>Нейтральны</td><td>Нейтральны</td></tr>
+        <tr><td>Пример</td><td>cup</td><td>bird</td><td>about</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 5.6 -->
+  <div class="section">
+    <div class="section-eyebrow">5.6</div>
+    <h2>Сводная таблица BrE / AmE / Global</h2>
+    <div class="section-underline"></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Слово</th><th>BrE</th><th>AmE</th><th>Global</th></tr></thead>
+      <tbody>
+        <tr><td>cup</td><td>kʌp</td><td>kʌp</td><td>kʌp</td></tr>
+        <tr><td>sun</td><td>sʌn</td><td>sʌn</td><td>sʌn</td></tr>
+        <tr><td>bird</td><td>bɜːd</td><td>bɝd</td><td>bɝd</td></tr>
+        <tr><td>first</td><td>fɜːst</td><td>fɝst</td><td>fɝst</td></tr>
+        <tr><td>word</td><td>wɜːd</td><td>wɝd</td><td>wɝd</td></tr>
+        <tr><td>work</td><td>wɜːk</td><td>wɝk</td><td>wɝk</td></tr>
+        <tr><td>teacher</td><td>ˈtiːtʃə</td><td>ˈtiːtʃər</td><td>ˈtiːtʃər</td></tr>
+        <tr><td>mother</td><td>ˈmʌðə</td><td>ˈmʌðər</td><td>ˈmʌðər</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 5.7 -->
+  <div class="section">
+    <div class="section-eyebrow">5.7</div>
+    <h2>Практические упражнения</h2>
+    <div class="section-underline"></div>
+
+    <details class="acc">
+      <summary><div class="acc-title">1. Определите звук по транскрипции</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">cup [kʌp], bird [bɝd], about [əˈbaʊt], sun [sʌn], first [fɝst], teacher [ˈtiːtʃər], love [lʌv], world [wɝld], again [əˈɡen], mother [ˈmʌðər].
+        <div class="callout blue" style="margin-top:8px;"><span class="tag">Ответы</span>ʌ, ɝ, ə, ʌ, ɝ, ə, ʌ, ɝ, ə, ʌ+ə (mother — ʌ в первом слоге, ə во втором)</div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">2. Распределите слова по 3 звукам</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">cup, bird, about, sun, first, teacher, love, world, again, mother, but, work, computer, father, run, learn, today, student
+        <div class="callout blue" style="margin-top:8px;"><span class="tag">Ответы</span>ʌ: cup, sun, love, but, run · ɝ: bird, first, world, work, learn · ə: about, teacher, again, computer, today, student (плюс безударные слоги mother, father)</div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">3. Транскрипция (Global)</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">cup, bird, about, sun, first, teacher, love, world, again, mother.
+        <div class="callout blue" style="margin-top:8px;"><span class="tag">Ответы</span>kʌp · bɝd · əˈbaʊt · sʌn · fɝst · ˈtiːtʃər · lʌv · wɝld · əˈɡen · ˈmʌðər</div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">4. Слуховое различение</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">cup/cap, cup/car, bird/bud, bird/board, sun/son.</div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">5. Практика [ə] в предложениях</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">Прочитайте со слабыми формами: I want to go to the shop. She has a pen and a pencil. They are from England. I can do it for you. This is the end of the day.</div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">6. Спонтанный пересказ: моя профессия</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">За 30–60 секунд расскажи своими словами о работе или учёбе — что делаешь, с кем работаешь, что любишь пить по утрам. Не готовь текст заранее, говори спонтанно. Постарайся естественно использовать cup, love, first, teacher, again и слабые формы a/the/for/of.
+        <div class="callout yellow" style="margin-top:8px;"><span class="tag">Ориентир</span>«I'm a teacher. I love my job. I have a cup of coffee first, then I go to work again.» — придумай свой вариант, это только пример структуры.</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 5.8 -->
+  <div class="section">
+    <div class="section-eyebrow">5.8</div>
+    <h2>Ключевая терминология</h2>
+    <div class="section-underline"></div>
+    <div class="term-row"><div class="ru">Средний ряд</div><div class="en">central vowel</div><div class="ipa">ˈsentrəl ˈvaʊəl</div></div>
+    <div class="term-row"><div class="ru">Нейтральный</div><div class="en">neutral</div><div class="ipa">ˈnjuːtrəl</div></div>
+    <div class="term-row"><div class="ru">Редукция</div><div class="en">reduction</div><div class="ipa">rɪˈdʌkʃən</div></div>
+    <div class="term-row"><div class="ru">Безударный слог</div><div class="en">unstressed syllable</div><div class="ipa">ʌnˈstrest ˈsɪləbl</div></div>
+    <div class="term-row"><div class="ru">Слабая форма</div><div class="en">weak form</div><div class="ipa">wiːk fɔːrm</div></div>
+  </div>
+
+  <!-- 5.9 -->
+  <div class="cta-band">
+    <h3>Домашнее задание</h3>
+    <ul class="checklist">
+      <li>Выучить все 3 средних гласных, тренировка перед зеркалом 5–10 минут в день</li>
+      <li>Записать произношение cup, bird, about, sun, first, teacher, love, world, again, mother — сравнить с образцом</li>
+      <li>Прочитать 10 предложений со слабыми формами служебных слов</li>
+      <li>Выучить термины из 5.8</li>
+    </ul>
+  </div>
+
+  <!-- 5.10-5.11 -->
+  <div class="section">
+    <div class="section-eyebrow">5.10 — 5.11</div>
+    <h2>Контрольные вопросы</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">Тапните вопрос, чтобы увидеть ответ.</p>
+
+    <details class="qa-acc"><summary><div class="qa-num">1</div><div class="qa-title">Чем отличается [ʌ] от [ɑː]?</div></summary><div class="qa-body">[ʌ] — средний ряд, краткий. [ɑː] — задний ряд, долгий.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">2</div><div class="qa-title">Чем отличается [ʌ] от [æ]?</div></summary><div class="qa-body">[ʌ] — средний ряд, губы нейтральны. [æ] — передний ряд, рот открыт широко.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">3</div><div class="qa-title">Чем отличается [ɜː] (BrE) от [ɝ] (AmE)?</div></summary><div class="qa-body">Единственное отличие — [r] в конце. В Global English используем [ɝ].</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">4</div><div class="qa-title">Почему [ə] — самый частый звук в английском?</div></summary><div class="qa-body">Он появляется во всех безударных слогах и в большинстве служебных слов — около 30% всех звуков в языке.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">5</div><div class="qa-title">В каких словах встречается [ə]?</div></summary><div class="qa-body">В безударных слогах (about, teacher) и в служебных словах (a, to, for, from, of, and, but, can).</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">6</div><div class="qa-title">Почему русские часто неправильно произносят [ə]?</div></summary><div class="qa-body">В русском безударные гласные сохраняют часть качества (например, «а» остаётся похожим на «а»). Английский [ə] полностью нейтрален.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">7</div><div class="qa-title">Какой вариант средних гласных используем в Global English?</div></summary><div class="qa-body">[ʌ] — одинаков в BrE и AmE. Для [ɜː]/[ɝ] берём американский [ɝ] (с r). Для [ə] различий нет.</div></details>
+  </div>
+
+  <!-- SOUND IN FLOW -->
+  <div class="section">
+    <div class="section-eyebrow">Бонус</div>
+    <h2>Звук в потоке речи</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">Этот урок — про сам механизм связной речи: [ə] и есть тот звук, в который превращается почти любой безударный гласный в служебном слове. Чем чаще вы слышите и произносите его в потоке, тем естественнее звучит темп.</p>
+    <div class="callout dark"><span class="tag">Пример</span>I can go under the table — под ударением только go [ɡoʊ] и table [ˈteɪbl̩]; can, under (первый слог), the почти полностью «съедаются» до [ə]. Это норма, не небрежность.</div>
+  </div>
+
+  <!-- ПЕРЕХОД -->
+  <div class="section">
+    <div class="section-eyebrow">Дальше</div>
+    <h2>Переход к уроку 6</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">В следующем уроке — дифтонги: гласные из двух элементов. Начнём с движения к [ɪ]: [eɪ], [aɪ], [ɔɪ] — как произносить, типичные ошибки русских, BrE vs AmE.</p>
+    <div class="callout yellow"><span class="tag">Домашнее задание к уроку 6</span>Потренируйтесь произносить day, my, boy перед зеркалом. Обратите внимание на движение языка от первого элемента ко второму.</div>
+  </div>
+
+  <div class="lesson-nav">
+    <a class="prev" href="langust-phonics-lesson-4.html">← Урок 4</a>
+    <a class="next" href="langust-phonics-lesson-6.html">Урок 6 →</a>
+  </div>
+
+</div>
+
+<style>
+  .say-btn{background:none; border:none; padding:0; margin:0; font:inherit; font-weight:800; color:var(--purple-deep); cursor:pointer; text-decoration:underline dotted; text-underline-offset:2px;}
+  .say-btn:active{color:var(--pink-deep);}
+</style>
+<script>
+(function(){
+  function speakWord(w){
+    if(!('speechSynthesis' in window)) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(w);
+      u.lang = 'en-US';
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  window.speakWord = speakWord;
+  function enhance(){
+    document.querySelectorAll('.acc-body').forEach(function(el){
+      el.innerHTML = el.innerHTML.replace(/([A-Za-zʼ]{2,})(\s*\[[^\]<>]+\])/g, function(m, word, ipa){
+        var safe = word.replace(/'/g, "\\'");
+        return '<button type="button" class="say-btn" onclick="speakWord(\'' + safe + '\')">\uD83D\uDD0A ' + word + '</button>' + ipa;
+      });
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', enhance);
+  }else{
+    enhance();
+  }
+})();
+</script>
+</body>
+</html>

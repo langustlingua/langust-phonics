@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 14. Интонация — LANGUST PHONICS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a; --paper:#faf8f3; --paper-2:#ffffff;
+    --yellow:#ffdd45; --yellow-deep:#ffc700;
+    --purple:#6c3ce9; --purple-deep:#4a1fc4;
+    --pink:#ff4d80; --pink-deep:#ff7a5a;
+    --blue:#4c6fff; --green:#17a35a;
+    --line: rgba(10,10,10,.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--ink); font-family:'Manrope',sans-serif; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:560px; margin:0 auto; background:var(--paper-2); min-height:100vh; position:relative; overflow:hidden;}
+  .display{font-family:'Archivo Black',sans-serif; text-transform:uppercase; line-height:.92;}
+
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:20px 22px 0;}
+  .logo-pill{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:800; letter-spacing:.08em; color:#fff; background:var(--ink); padding:8px 14px; border-radius:999px; text-decoration:none;}
+  .logo-pill span{opacity:.55;}
+  .back-pill{font-size:11px; font-weight:700; letter-spacing:.06em; border:1.5px solid var(--ink); padding:8px 16px; border-radius:999px; text-decoration:none; color:var(--ink);}
+
+  .lhero{position:relative; padding:20px 22px 0;}
+  .lhero .crumb{font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--pink-deep); margin-bottom:8px;}
+  .lhero h1{font-size:clamp(44px,12.5vw,56px); letter-spacing:-.01em;}
+  .lhero .goal{margin-top:14px; font-size:14px; font-weight:600; color:#4a4a4a; line-height:1.5; max-width:340px;}
+
+  .sticker{position:absolute; top:14px; right:18px; width:94px; height:94px; border-radius:50%; background:var(--yellow); display:flex; align-items:center; justify-content:center; text-align:center; transform:rotate(8deg); box-shadow:0 6px 16px rgba(255,199,0,.35);}
+  .sticker span{font-family:'Archivo Black',sans-serif; font-size:12px; line-height:1.15; text-transform:uppercase;}
+
+  .ribbon{margin:20px 0 0; display:inline-flex; align-items:center; gap:8px; background:var(--blue); color:#fff; font-weight:800; font-size:12.5px; letter-spacing:.02em; padding:10px 16px; border-radius:10px; transform:rotate(-2deg);}
+
+  .meta-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;}
+  .meta-chip{background:var(--paper); border:1.5px solid var(--ink); border-radius:10px; padding:8px 12px; font-size:11.5px; font-weight:800;}
+
+  .section{padding:36px 22px 0;}
+  .section-eyebrow{font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#9a9a9a; margin-bottom:6px;}
+  .section h2{font-size:24px; letter-spacing:-.01em; margin-bottom:10px;}
+  .section h3.sub{font-size:15px; font-weight:800; margin:18px 0 8px;}
+  .section-underline{width:54px; height:5px; background:var(--blue); border-radius:99px; margin-bottom:16px;}
+  .body-text{font-size:13.5px; line-height:1.6; color:#3a3a3a; font-weight:500; margin-bottom:12px;}
+
+  .callout{border-radius:14px; padding:14px 16px; margin:14px 0; font-size:13px; font-weight:600; line-height:1.5;}
+  .callout.yellow{background:var(--yellow); color:var(--ink);}
+  .callout.dark{background:var(--ink); color:#fff;}
+  .callout.blue{background:#eaf0ff; color:var(--purple-deep); border:1.5px solid var(--blue);}
+  .callout .tag{display:block; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; opacity:.7; margin-bottom:4px;}
+
+  .table-wrap{overflow-x:auto; margin:14px 0; border:1.5px solid var(--line); border-radius:14px;}
+  table{border-collapse:collapse; width:100%; font-size:12px; min-width:380px;}
+  thead th{background:var(--ink); color:#fff; text-align:left; padding:9px 12px; font-weight:800; text-transform:uppercase; letter-spacing:.02em; font-size:10.5px; white-space:nowrap;}
+  tbody td{padding:9px 12px; border-bottom:1px solid var(--line); font-weight:500; color:#3a3a3a; vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody td:first-child{font-weight:800; color:var(--ink); white-space:nowrap;}
+
+  /* TONE CARD */
+  .tone-card{border:2px solid var(--ink); border-radius:18px; padding:16px; margin-bottom:14px; display:flex; gap:14px; align-items:center;}
+  .tone-visual{flex:none; width:64px; height:52px; background:var(--paper); border-radius:12px; display:flex; align-items:center; justify-content:center;}
+  .tone-body h4{font-size:14px; font-weight:800; margin-bottom:4px;}
+  .tone-body p{font-size:12px; color:#5c5c5c; font-weight:500; line-height:1.4;}
+  .tone-example{font-family:'Archivo Black',sans-serif; font-size:11px; color:var(--pink-deep); margin-top:4px;}
+
+  .acc{border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; margin-top:12px; margin-bottom:10px;}
+  .acc[open]{border-color:var(--ink);}
+  .acc summary{list-style:none; display:flex; align-items:center; gap:12px; padding:13px 15px; cursor:pointer;}
+  .acc summary::-webkit-details-marker{display:none;}
+  .acc-title{flex:1; font-size:13px; font-weight:800;}
+  .acc-chevron{transition:transform .2s; color:#c9c9c9; flex:none;}
+  .acc[open] .acc-chevron{transform:rotate(180deg); color:var(--ink);}
+  .acc-body{padding:0 15px 15px 15px; font-size:12.5px; color:#4a4a4a; font-weight:500; line-height:1.55;}
+
+  .checklist{list-style:none;}
+  .checklist li{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px; font-weight:600;}
+  .checklist li:last-child{border-bottom:none;}
+  .checklist li::before{content:"";width:18px; height:18px; border-radius:6px; border:2px solid var(--ink); flex:none; margin-top:1px;}
+
+  .lesson-nav{display:flex; gap:10px; padding:36px 22px 40px;}
+  .lesson-nav a{flex:1; text-align:center; padding:14px; border-radius:12px; font-weight:800; font-size:12.5px; text-decoration:none;}
+  .lesson-nav .prev{border:1.5px solid var(--ink); color:var(--ink);}
+  .lesson-nav .next{background:var(--ink); color:#fff;}
+
+  .cta-band{margin:36px 22px 0; background:var(--yellow); border-radius:18px; padding:20px;}
+  .cta-band h3{font-family:'Archivo Black',sans-serif; font-size:18px; text-transform:uppercase; margin-bottom:10px;}
+
+  .qa-acc{border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; margin-bottom:10px;}
+  .qa-acc[open]{border-color:var(--ink);}
+  .qa-acc summary{list-style:none; display:flex; align-items:center; gap:12px; padding:13px 15px; cursor:pointer;}
+  .qa-acc summary::-webkit-details-marker{display:none;}
+  .qa-num{font-family:'Archivo Black',sans-serif; font-size:16px; width:24px; flex:none; color:#c9c9c9;}
+  .qa-acc[open] .qa-num{color:var(--pink-deep);}
+  .qa-title{flex:1; font-size:13px; font-weight:800;}
+  .qa-body{padding:0 15px 15px 51px; font-size:12.5px; color:#4a4a4a; font-weight:500; line-height:1.55;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="logo-pill" href="langust-phonics-landing.html">LANGUST <span>· PHONICS</span></a>
+    <a class="back-pill" href="langust-phonics-program.html">← Программа</a>
+  </div>
+
+  <div class="lhero">
+    <div class="sticker"><span>Новый<br>блок:<br>мелодика</span></div>
+    <div class="crumb">Блок 5 · Интонация и ритм · Урок 14 из 15</div>
+    <h1 class="display">ИНТОНАЦИЯ</h1>
+    <p class="goal">Изменения высоты голоса делают речь живой и понятной. Одно и то же слово yes может звучать как согласие, вопрос или сомнение — всё дело в тоне.</p>
+    <div class="ribbon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#fff"/></svg>
+      ВСЕ 44 ЗВУКА ГОТОВЫ — ТЕПЕРЬ МЕЛОДИКА
+    </div>
+    <div class="meta-row">
+      <div class="meta-chip">4 типа тона</div>
+      <div class="meta-chip">Global = BrE интонация</div>
+      <div class="meta-chip">Разделительные вопросы</div>
+    </div>
+  </div>
+
+  <!-- 14.1 -->
+  <div class="section">
+    <div class="section-eyebrow">14.1</div>
+    <h2>Что такое интонация</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">Изменения высоты голоса, силы, темпа и тембра при произнесении фразы. Слово <b>yes</b> с нисходящим тоном — уверенное согласие, с восходящим — вопрос или сомнение, с нисходяще-восходящим — сдержанное согласие.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Компонент</th><th>Что это</th><th>Пример</th></tr></thead>
+      <tbody>
+        <tr><td>Мелодика</td><td>Изменение высоты голоса</td><td>Повышение / понижение тона</td></tr>
+        <tr><td>Фразовое ударение</td><td>Выделение важных слов</td><td>I <b>like</b> it</td></tr>
+        <tr><td>Темп</td><td>Скорость речи</td><td>Быстро / медленно</td></tr>
+        <tr><td>Тембр</td><td>Эмоциональная окраска</td><td>Радость, грусть, ирония</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 14.2 -->
+  <div class="section">
+    <div class="section-eyebrow">14.2</div>
+    <h2>Типы ядерных тонов</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">Ядерный тон — последний ударный слог в интонационной группе. Именно он определяет смысл и эмоциональную окраску фразы.</p>
+
+    <div class="tone-card">
+      <div class="tone-visual"><svg width="48" height="36" viewBox="0 0 48 36"><polyline points="6,8 42,28" stroke="#0a0a0a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="6" cy="8" r="3" fill="#0a0a0a"/></svg></div>
+      <div class="tone-body">
+        <h4>Нисходящий (Fall) — ↘</h4>
+        <p>Завершённость, уверенность, категоричность.</p>
+        <div class="tone-example">I think so. · What's your name? · Sit down!</div>
+      </div>
+    </div>
+    <div class="tone-card">
+      <div class="tone-visual"><svg width="48" height="36" viewBox="0 0 48 36"><polyline points="6,28 42,8" stroke="#6c3ce9" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="42" cy="8" r="3" fill="#6c3ce9"/></svg></div>
+      <div class="tone-body">
+        <h4>Восходящий (Rise) — ↗</h4>
+        <p>Незавершённость, вопрос, сомнение, вежливость.</p>
+        <div class="tone-example">Is it? · Are you coming? · Sit down, please.</div>
+      </div>
+    </div>
+    <div class="tone-card">
+      <div class="tone-visual"><svg width="48" height="36" viewBox="0 0 48 36"><polyline points="6,10 22,28 42,10" stroke="#ff4d80" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="tone-body">
+        <h4>Нисходяще-восходящий (Fall-Rise)</h4>
+        <p>Сдержанность, неуверенность, контраст.</p>
+        <div class="tone-example">I don't think so. · I'm not sure.</div>
+      </div>
+    </div>
+    <div class="tone-card">
+      <div class="tone-visual"><svg width="48" height="36" viewBox="0 0 48 36"><polyline points="6,18 42,18" stroke="#17a35a" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="tone-body">
+        <h4>Ровный (Level)</h4>
+        <p>Безразличие, продолжение мысли.</p>
+        <div class="tone-example">Well...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 14.3 -->
+  <div class="section">
+    <div class="section-eyebrow">14.3</div>
+    <h2>Фразовое ударение</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">Знаменательные слова (content words) обычно ударны, служебные (function words) — безударны.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Ударные</th><th>Безударные</th></tr></thead>
+      <tbody>
+        <tr><td>Существительные</td><td>Артикли</td></tr>
+        <tr><td>Прилагательные</td><td>Предлоги</td></tr>
+        <tr><td>Смысловые глаголы</td><td>Местоимения (в основном)</td></tr>
+        <tr><td>Наречия</td><td>Вспомогательные глаголы</td></tr>
+        <tr><td>Отрицания, числительные</td><td>Союзы</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout dark"><span class="tag">Отличие от русского</span>В русском ударение распределено более равномерно, служебные слова часто ударны. В английском они почти всегда безударны и произносятся в слабой форме.</div>
+  </div>
+
+  <!-- 14.4 -->
+  <div class="section">
+    <div class="section-eyebrow">14.4</div>
+    <h2>BrE vs AmE в интонации</h2>
+    <div class="section-underline"></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Характеристика</th><th>BrE</th><th>AmE</th><th>Global</th></tr></thead>
+      <tbody>
+        <tr><td>Общие вопросы</td><td>Выраженный подъём</td><td>Более плавный</td><td>BrE (чёткий)</td></tr>
+        <tr><td>Специальные вопросы</td><td>Нисходящий</td><td>Более ровный</td><td>Одинаково</td></tr>
+        <tr><td>Перечисление</td><td>Каждый элемент вверх</td><td>Более ровное</td><td>BrE (чётче)</td></tr>
+        <tr><td>Эмоциональность</td><td>Сдержанная</td><td>Живая, с перепадами</td><td>AmE (живее)</td></tr>
+        <tr><td>Диапазон</td><td>Узкий</td><td>Широкий</td><td>AmE (выразительнее)</td></tr>
+        <tr><td>Темп</td><td>Медленнее</td><td>Быстрее</td><td>AmE (быстрее)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sub">Общие вопросы</h3>
+    <p class="body-text">BrE: чёткий восходящий тон на последнем ударном слоге — Are you coming? звучит явно как вопрос. AmE: подъём мягче, менее выражен. <b>Global — берём BrE вариант</b>, он понятнее.</p>
+
+    <h3 class="sub">Перечисление</h3>
+    <p class="body-text">BrE: каждый элемент, кроме последнего, — с восходящим тоном, последний — с нисходящим: apples↑, pears↑, oranges↓. AmE: более ровно, без выраженных перепадов. <b>Global — берём BrE</b>.</p>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th>Тип предложения</th><th>Тон</th><th>Пример</th></tr></thead>
+      <tbody>
+        <tr><td>Утверждение</td><td>↘</td><td>I like it.</td></tr>
+        <tr><td>Общий вопрос</td><td>↗ (BrE)</td><td>Are you coming?</td></tr>
+        <tr><td>Специальный вопрос</td><td>↘</td><td>What's your name?</td></tr>
+        <tr><td>Альтернативный вопрос</td><td>↗ / ↘</td><td>Tea or coffee?</td></tr>
+        <tr><td>Разделительный (уверенность)</td><td>↘, ↘</td><td>He's a doctor, isn't he?</td></tr>
+        <tr><td>Разделительный (сомнение)</td><td>↘, ↗</td><td>He's a doctor, isn't he?</td></tr>
+        <tr><td>Команда</td><td>↘</td><td>Sit down!</td></tr>
+        <tr><td>Просьба</td><td>↗</td><td>Sit down, please.</td></tr>
+        <tr><td>Восклицание</td><td>↘</td><td>How nice!</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 14.5 -->
+  <div class="section">
+    <div class="section-eyebrow">14.5</div>
+    <h2>Сложные предложения</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">Придаточное перед главным — обычно восходящий тон, главное — нисходящий: <b>When you come, ↗ call me. ↘</b> Если придаточное после главного — оно может быть с нисходящим тоном: Call me ↘ when you come. ↘</p>
+    <p class="body-text">Вводные слова: если неважны — произносятся быстро без ударения (Well, I think so). Если важны — отдельная интонационная группа (Well, | I think so). Обращения в начале — отдельная группа (John, | come here!), в середине/конце — безударны (Thank you, John).</p>
+  </div>
+
+  <!-- 14.6 -->
+  <div class="section">
+    <div class="section-eyebrow">14.6</div>
+    <h2>Практические упражнения</h2>
+    <div class="section-underline"></div>
+
+    <details class="acc" open>
+      <summary><div class="acc-title">1. Определите тип тона</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">I think so. · Are you coming? · I'm not sure. · What is your name? · Sit down! · Please, sit down. · How nice!
+        <div class="callout blue" style="margin-top:8px;"><span class="tag">Ответы</span>↘, ↗, fall-rise, ↘, ↘, ↗, ↘</div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">2. Общие вопросы BrE vs AmE</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">Прочитайте в двух вариантах: Are you coming? · Do you like it? · Is she at home? — BrE с чётким подъёмом, AmE — более ровно.</div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">3. Перечисление (BrE)</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">I bought apples↑, pears↑, and oranges↓.<br>She has a cat↑, a dog↑, and a parrot↓.<br>We need milk↑, bread↑, and butter↓.</div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">4. Разделительные вопросы</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">Прочитайте с уверенностью (↘,↘) и с сомнением (↘,↗): He's a doctor, isn't he? · She is at home, isn't she? · You like it, don't you?</div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">5. Придаточные предложения</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">When you come, call me. ↔ Call me when you come.<br>If it rains, we'll stay home. ↔ We'll stay home if it rains.<br>Before you go, say goodbye. ↔ Say goodbye before you go.</div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">6. Диалог с интонацией</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">A: Hello! How are you?<br>B: I'm fine, thanks. And you?<br>A: I'm fine too. What are you doing today?<br>B: I'm going to the park. Would you like to come?<br>A: Yes, I'd love to. Let's go!</div>
+    </details>
+  </div>
+
+  <!-- 14.7 -->
+  <div class="cta-band">
+    <h3>Домашнее задание</h3>
+    <ul class="checklist">
+      <li>Выучить основные типы ядерных тонов и их значения</li>
+      <li>Записать произношение предложений из упражнения 6 — сравнить с образцом</li>
+      <li>Потренировать общие вопросы в BrE (с чётким подъёмом)</li>
+      <li>Потренировать разделительные вопросы: уверенность vs сомнение</li>
+      <li>Послушать британского и американского диктора — уловить разницу</li>
+    </ul>
+  </div>
+
+  <!-- 14.8-14.9 -->
+  <div class="section">
+    <div class="section-eyebrow">14.8 — 14.9</div>
+    <h2>Контрольные вопросы</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">Тапните вопрос, чтобы увидеть ответ.</p>
+
+    <details class="qa-acc"><summary><div class="qa-num">1</div><div class="qa-title">Что такое интонация?</div></summary><div class="qa-body">Изменения высоты голоса, силы, темпа и тембра, передающие смысл и отношение говорящего.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">2</div><div class="qa-title">Из чего состоит интонация?</div></summary><div class="qa-body">Мелодика, фразовое ударение, темп, тембр.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">3</div><div class="qa-title">Что такое ядерный тон?</div></summary><div class="qa-body">Последний ударный слог в интонационной группе — определяет смысл и окраску фразы.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">4</div><div class="qa-title">Какие основные типы тонов?</div></summary><div class="qa-body">Нисходящий, восходящий, нисходяще-восходящий, ровный.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">5</div><div class="qa-title">Когда используется нисходящий тон?</div></summary><div class="qa-body">В утверждениях, спецвопросах, командах, восклицаниях, разделительных вопросах с уверенностью.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">6</div><div class="qa-title">Когда используется восходящий тон?</div></summary><div class="qa-body">В общих вопросах, перечислении, незавершённых высказываниях, вежливых просьбах.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">7</div><div class="qa-title">Главное отличие BrE/AmE в общих вопросах?</div></summary><div class="qa-body">В BrE — выраженный подъём, в AmE — более плавный.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">8</div><div class="qa-title">Главное отличие BrE/AmE в перечислении?</div></summary><div class="qa-body">В BrE каждый элемент, кроме последнего, с подъёмом; в AmE — более ровно.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">9</div><div class="qa-title">Как звучат придаточные перед главным?</div></summary><div class="qa-body">Обычно с восходящим тоном, главное — с нисходящим.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">10</div><div class="qa-title">Какой вариант интонации в Global English?</div></summary><div class="qa-body">Британский — он чётче и понятнее для всех носителей.</div></details>
+  </div>
+
+  <!-- ПЕРЕХОД -->
+  <div class="section">
+    <div class="section-eyebrow">Дальше</div>
+    <h2>Переход к уроку 15 (заключительному)</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">В последнем уроке — ритм, редукция и словесное ударение: то, что делает английскую речь плавной и естественной.</p>
+    <div class="callout yellow"><span class="tag">Домашнее задание к уроку 15</span>Послушайте аудиозапись и попробуйте уловить ритмический рисунок английской речи — как ударные слоги идут через равные промежутки времени.</div>
+  </div>
+
+  <div class="lesson-nav">
+    <a class="prev" href="langust-phonics-lesson-13.html">← Урок 13</a>
+    <a class="next" href="langust-phonics-lesson-15.html">Урок 15 →</a>
+  </div>
+
+</div>
+</body>
+</html>

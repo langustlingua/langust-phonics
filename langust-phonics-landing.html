@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LANGUST PHONICS — курс фонетики</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --paper:#faf8f3;
+    --paper-2:#ffffff;
+    --yellow:#ffdd45;
+    --yellow-deep:#ffc700;
+    --purple:#6c3ce9;
+    --purple-deep:#4a1fc4;
+    --pink:#ff4d80;
+    --pink-deep:#ff7a5a;
+    --blue:#4c6fff;
+    --green:#17a35a;
+    --line: rgba(10,10,10,.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:520px; margin:0 auto; background:var(--paper-2); min-height:100vh; position:relative; overflow:hidden;}
+  .display{font-family:'Archivo Black',sans-serif; text-transform:uppercase; line-height:.88;}
+
+  /* ---------- TOPBAR ---------- */
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:22px 22px 0;}
+  .logo-pill{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:800; letter-spacing:.08em; color:#fff; background:var(--ink); padding:8px 14px; border-radius:999px;}
+  .logo-pill span{opacity:.55;}
+  .program-pill{font-size:11px; font-weight:700; letter-spacing:.06em; border:1.5px solid var(--ink); padding:8px 16px; border-radius:999px; text-transform:uppercase; text-decoration:none; color:var(--ink);}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; padding:18px 22px 0;}
+  .hero-headline{font-size:clamp(52px,15vw,68px); letter-spacing:-.01em;}
+  .hero-headline .accent{position:relative; display:inline-block;}
+  .hero-tagline{margin-top:14px; max-width:280px; font-size:15px; font-weight:600; line-height:1.45; background:var(--yellow); padding:4px 8px; display:inline; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+
+  .sticker{position:absolute; top:14px; right:18px; width:104px; height:104px; border-radius:50%; background:var(--yellow); display:flex; align-items:center; justify-content:center; text-align:center; transform:rotate(8deg); box-shadow:0 6px 16px rgba(255,199,0,.35);}
+  .sticker span{font-family:'Archivo Black',sans-serif; font-size:13px; line-height:1.15; text-transform:uppercase;}
+
+  .ribbon{margin:22px 0 0; display:inline-flex; align-items:center; gap:8px; background:var(--blue); color:#fff; font-weight:800; font-size:13px; letter-spacing:.02em; padding:10px 16px; border-radius:10px; transform:rotate(-2deg);}
+  .ribbon svg{flex:none;}
+
+  /* ---------- PHONE MOCK (signature element) ---------- */
+  .phone-shell{margin:26px 22px 0; background:var(--ink); border-radius:34px; padding:10px; position:relative;}
+  .phone-screen{background:#fff; border-radius:26px; padding:18px 16px 20px; position:relative; overflow:hidden;}
+  .phone-notch{position:absolute; top:0; left:50%; transform:translateX(-50%); width:90px; height:20px; background:var(--ink); border-radius:0 0 14px 14px;}
+  .phone-row-title{display:flex; align-items:center; justify-content:space-between; margin-top:14px; margin-bottom:14px;}
+  .phone-row-title h4{font-size:15px; font-weight:800;}
+  .phone-row-title .filter{width:26px; height:26px; border-radius:8px; background:var(--paper); display:flex; align-items:center; justify-content:center;}
+  .balance-line{display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:700; color:#8a8a8a; margin-bottom:12px;}
+  .balance-line .val{color:var(--green); font-size:15px;}
+
+  .insight-card{background:linear-gradient(120deg,var(--pink),var(--pink-deep)); color:#fff; border-radius:16px; padding:14px; margin-bottom:14px;}
+  .insight-tag{display:inline-block; font-size:9px; font-weight:800; letter-spacing:.08em; background:rgba(255,255,255,.25); padding:3px 8px; border-radius:6px; margin-bottom:6px;}
+  .insight-card p{font-size:12.5px; font-weight:600; line-height:1.35;}
+
+  .block-list-title{font-size:12px; font-weight:800; color:#9a9a9a; text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px;}
+  .block-row{display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line);}
+  .block-row:last-child{border-bottom:none;}
+  .block-left{display:flex; align-items:center; gap:10px;}
+  .block-icon{width:32px; height:32px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:14px;}
+  .block-name{font-size:13px; font-weight:700;}
+  .block-sub{font-size:11px; color:#9a9a9a; font-weight:600;}
+  .block-count{font-size:13px; font-weight:800;}
+
+  .goal-card{margin-top:14px; background:linear-gradient(135deg,var(--purple),var(--purple-deep)); color:#fff; border-radius:16px; padding:16px;}
+  .goal-card .label{display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; opacity:.9; margin-bottom:8px;}
+  .goal-card .num{font-family:'Archivo Black',sans-serif; font-size:26px; margin-bottom:8px;}
+  .progress-track{height:6px; background:rgba(255,255,255,.25); border-radius:99px; overflow:hidden; margin-bottom:8px;}
+  .progress-fill{height:100%; width:0%; background:#fff; border-radius:99px;}
+  .goal-card .pct{font-size:11px; font-weight:700; opacity:.85;}
+
+  .tabbar{display:flex; justify-content:space-between; margin-top:18px; padding-top:14px; border-top:1px solid var(--line);}
+  .tab{display:flex; flex-direction:column; align-items:center; gap:4px; font-size:9px; font-weight:700; color:#b3b3b3;}
+  .tab.active{color:var(--ink);}
+  .tab .dot{width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--paper);}
+  .tab.active .dot{background:var(--ink); color:#fff;}
+
+  /* ---------- WHAT'S INSIDE ---------- */
+  .section{padding:40px 22px 0;}
+  .section-title{font-size:30px; letter-spacing:-.01em; margin-bottom:6px;}
+  .section-underline{width:64px; height:5px; background:var(--blue); border-radius:99px; margin-bottom:22px;}
+
+  .inside-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px 14px;}
+  .inside-item h5{font-size:13px; font-weight:800; margin:12px 0 4px; text-transform:uppercase; letter-spacing:.01em;}
+  .inside-item p{font-size:12px; color:#6b6b6b; line-height:1.45; font-weight:500;}
+  .inside-icon{width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center;}
+
+  .badge-row{display:flex; align-items:center; gap:10px; margin-top:26px; padding:14px 16px; border-radius:14px; background:var(--ink); color:#fff;}
+  .badge-row .heart{width:34px; height:34px; border-radius:50%; background:var(--pink); display:flex; align-items:center; justify-content:center; font-size:16px; flex:none;}
+  .badge-row p{font-size:12px; font-weight:700; line-height:1.4;}
+
+  /* ---------- COURSE STRUCTURE ---------- */
+  .structure-section{background:var(--blue); margin-top:44px; padding:36px 22px 40px; position:relative;}
+  .structure-head{display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:22px;}
+  .structure-head .section-title{color:#fff;}
+  .structure-note{background:var(--ink); color:#fff; font-size:10.5px; font-weight:700; padding:8px 10px; border-radius:9px; max-width:110px; line-height:1.3; transform:rotate(3deg);}
+
+  .module-list{display:flex; flex-direction:column; gap:12px;}
+  .module-card{background:#fff; border-radius:16px; padding:16px; display:flex; gap:14px; align-items:flex-start;}
+  .module-num{font-family:'Archivo Black',sans-serif; font-size:26px; line-height:1; flex:none; width:44px;}
+  .module-body h4{font-size:14px; font-weight:800; margin-bottom:4px;}
+  .module-body .lessons{font-size:11px; font-weight:700; color:#9a9a9a; margin-bottom:6px; text-transform:uppercase; letter-spacing:.03em;}
+  .module-body p{font-size:12px; color:#5c5c5c; line-height:1.45; font-weight:500;}
+  .module-card:nth-child(1) .module-num{color:var(--pink);}
+  .module-card:nth-child(2) .module-num{color:var(--purple);}
+  .module-card:nth-child(3) .module-num{color:var(--yellow-deep);}
+  .module-card:nth-child(4) .module-num{color:var(--green);}
+  .module-card:nth-child(5) .module-num{color:var(--blue);}
+
+  /* ---------- WHY GLOBAL ENGLISH ---------- */
+  .compare-section{padding:40px 22px 0;}
+  .compare-card{border:2px solid var(--ink); border-radius:18px; padding:18px; margin-top:20px;}
+  .compare-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; padding:10px 0; border-bottom:1px solid var(--line); font-size:11.5px;}
+  .compare-row:first-child{font-weight:800; text-transform:uppercase; font-size:10px; letter-spacing:.03em; color:#9a9a9a;}
+  .compare-row:last-child{border-bottom:none;}
+  .compare-row div:nth-child(3){font-weight:800; color:var(--purple-deep);}
+
+  /* ---------- CTA / FOOTER ---------- */
+  .cta-section{margin:44px 0 0; background:var(--yellow); padding:40px 22px 30px; position:relative;}
+  .cta-headline{font-size:40px; letter-spacing:-.01em; margin-bottom:14px;}
+  .cta-sub{font-size:14px; font-weight:600; max-width:300px; line-height:1.5; margin-bottom:22px;}
+  .cta-button{display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:#fff; font-weight:800; font-size:14px; padding:15px 22px; border-radius:12px; text-decoration:none;}
+  .cta-star{position:absolute; top:26px; right:24px; width:34px; height:34px;}
+
+  .footer{background:var(--ink); color:#fff; padding:26px 22px 30px;}
+  .footer-row{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.12); font-size:12px;}
+  .footer-row:last-child{border-bottom:none;}
+  .footer-row .k{color:rgba(255,255,255,.5); font-weight:600;}
+  .footer-row .v{font-weight:700; text-align:right;}
+  .footer-brand{font-size:12px; font-weight:800; letter-spacing:.06em; opacity:.5; margin-top:18px; text-align:center; text-transform:uppercase;}
+
+  @media (max-width:380px){
+    .hero-headline{font-size:48px;}
+    .cta-headline{font-size:32px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="logo-pill">LANGUST <span>· PHONICS</span></div>
+    <a class="program-pill" href="langust-phonics-program.html">Программа курса</a>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="sticker"><span>15<br>уроков</span></div>
+    <h1 class="display hero-headline">ЗВУЧИ<br>ЧЁТКО</h1>
+    <p class="hero-tagline">Курс английской фонетики: британский, американский и Global&nbsp;English — без каши во рту.</p>
+
+    <div class="ribbon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#fff"/></svg>
+      ФОНЕТИКА — ТВОЯ СУПЕРСИЛА
+    </div>
+
+    <!-- SIGNATURE: phone mock course dashboard -->
+    <div class="phone-shell">
+      <div class="phone-screen">
+        <div class="phone-notch"></div>
+        <div class="phone-row-title">
+          <h4>Мой прогресс</h4>
+          <div class="filter">⚙</div>
+        </div>
+        <div class="balance-line"><span>Освоено звуков</span><span class="val">+ 0 / 44</span></div>
+
+        <div class="insight-card">
+          <span class="insight-tag">INSIGHT</span>
+          <p>Самый частый звук в английском — [ə]. Его нет в русском языке, и это первое, что мы поставим.</p>
+        </div>
+
+        <div class="block-list-title">Блоки курса · 15 уроков</div>
+        <div class="block-row">
+          <div class="block-left">
+            <div class="block-icon" style="background:#ffe9b0;">👄</div>
+            <div><div class="block-name">Введение</div><div class="block-sub">Гимнастика, транскрипция</div></div>
+          </div>
+          <div class="block-count">2</div>
+        </div>
+        <div class="block-row">
+          <div class="block-left">
+            <div class="block-icon" style="background:#ffd6e3;">🔤</div>
+            <div><div class="block-name">Гласные</div><div class="block-sub">Монофтонги</div></div>
+          </div>
+          <div class="block-count">3</div>
+        </div>
+        <div class="block-row">
+          <div class="block-left">
+            <div class="block-icon" style="background:#e2d9ff;">🌀</div>
+            <div><div class="block-name">Дифтонги</div><div class="block-sub">Скользящие гласные</div></div>
+          </div>
+          <div class="block-count">3</div>
+        </div>
+        <div class="block-row">
+          <div class="block-left">
+            <div class="block-icon" style="background:#d3f5e0;">💬</div>
+            <div><div class="block-name">Согласные</div><div class="block-sub">Артикуляция по группам</div></div>
+          </div>
+          <div class="block-count">5</div>
+        </div>
+        <div class="block-row">
+          <div class="block-left">
+            <div class="block-icon" style="background:#cfe0ff;">〰️</div>
+            <div><div class="block-name">Интонация и ритм</div><div class="block-sub">BrE vs AmE</div></div>
+          </div>
+          <div class="block-count">2</div>
+        </div>
+
+        <div class="goal-card">
+          <div class="label">🎯 Цель: Global English</div>
+          <div class="num">0 / 15 уроков</div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="pct">0% complete — старт впереди</div>
+        </div>
+
+        <div class="tabbar">
+          <div class="tab active"><div class="dot">●</div>Курс</div>
+          <div class="tab"><div class="dot">▤</div>Звуки</div>
+          <div class="tab"><div class="dot">♪</div>Слушать</div>
+          <div class="tab"><div class="dot">＋</div>Практика</div>
+          <div class="tab"><div class="dot">☰</div>Прогресс</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT'S INSIDE -->
+  <div class="section">
+    <h2 class="display section-title">Что внутри</h2>
+    <div class="section-underline"></div>
+    <div class="inside-grid">
+      <div class="inside-item">
+        <div class="inside-icon" style="background:var(--yellow);">👄</div>
+        <h5>Артикуляция</h5>
+        <p>Гимнастика речевого аппарата и постановка звуков с нуля, перед зеркалом.</p>
+      </div>
+      <div class="inside-item">
+        <div class="inside-icon" style="background:#cfe0ff;">🔤</div>
+        <h5>Гласные и дифтонги</h5>
+        <p>Все монофтонги и дифтонги BrE / AmE с минимальными парами.</p>
+      </div>
+      <div class="inside-item">
+        <div class="inside-icon" style="background:#ffd6e3;">💬</div>
+        <h5>Согласные</h5>
+        <p>Взрывные, щелевые, аффрикаты, сонанты — с типичными ошибками русских.</p>
+      </div>
+      <div class="inside-item">
+        <div class="inside-icon" style="background:#d3f5e0;">〰️</div>
+        <h5>Интонация и ритм</h5>
+        <p>Мелодика речи, редукция, беглость — то, что выдаёт акцент.</p>
+      </div>
+    </div>
+
+    <div class="badge-row">
+      <div class="heart">🌍</div>
+      <p>Global English — нейтральный вариант произношения, который выбираем для международного звучания: понятно и британцам, и американцам.</p>
+    </div>
+  </div>
+
+  <!-- COURSE STRUCTURE -->
+  <div class="structure-section">
+    <div class="structure-head">
+      <h2 class="display section-title">Структура<br>курса</h2>
+      <div class="structure-note">5 блоков, порядок продуман методически</div>
+    </div>
+
+    <div class="module-list">
+      <div class="module-card">
+        <div class="module-num">01</div>
+        <div class="module-body">
+          <h4>Введение в фонетику</h4>
+          <div class="lessons">2 урока</div>
+          <p>Органы речи, артикуляционная гимнастика, классификация звуков, транскрипция.</p>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">02</div>
+        <div class="module-body">
+          <h4>Гласные звуки</h4>
+          <div class="lessons">3 урока</div>
+          <p>Монофтонги переднего, заднего и среднего ряда — с ошибками русскоговорящих.</p>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">03</div>
+        <div class="module-body">
+          <h4>Дифтонги</h4>
+          <div class="lessons">2 урока</div>
+          <p>Скользящие гласные: движение к [ɪ], к [ʊ] и центрирующие дифтонги.</p>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">04</div>
+        <div class="module-body">
+          <h4>Согласные</h4>
+          <div class="lessons">5 уроков</div>
+          <p>Взрывные, щелевые, аффрикаты, носовые и аппроксиманты — по группам образования.</p>
+        </div>
+      </div>
+      <div class="module-card">
+        <div class="module-num">05</div>
+        <div class="module-body">
+          <h4>Интонация и ритм</h4>
+          <div class="lessons">2 урока</div>
+          <p>Британская и американская интонация, словесное ударение, редукция.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BrE vs AmE vs Global -->
+  <div class="compare-section">
+    <h2 class="display section-title">BrE vs AmE</h2>
+    <div class="section-underline"></div>
+    <p style="font-size:13px; color:#6b6b6b; font-weight:600; line-height:1.5;">В каждом уроке — таблица различий и осознанный выбор: что произносить, чтобы звучать понятно для всех.</p>
+
+    <div class="compare-card">
+      <div class="compare-row"><div>Звук</div><div>BrE</div><div>Global</div></div>
+      <div class="compare-row"><div>lot</div><div>[lɒt]</div><div>[lɒt]</div></div>
+      <div class="compare-row"><div>go</div><div>[gəʊ]</div><div>[goʊ]</div></div>
+      <div class="compare-row"><div>car</div><div>без [r]</div><div>[r] везде</div></div>
+      <div class="compare-row"><div>city</div><div>чёткий [t]</div><div>чёткий [t]</div></div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <svg class="cta-star" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="var(--ink)"/></svg>
+    <h2 class="display cta-headline">НАЧНИ<br>ГОВОРИТЬ<br>ЧЁТКО</h2>
+    <p class="cta-sub">15 уроков, методика Аракина в современной подаче — British, American, Global English.</p>
+    <a href="langust-phonics-program.html" class="cta-button">Смотреть программу →</a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-row"><div class="k">Автор курса</div><div class="v">Татьяна Скробова, преподаватель английского языка · 16 лет опыта</div></div>
+    <div class="footer-row"><div class="k">Платформа</div><div class="v">LANGUST</div></div>
+    <div class="footer-row"><div class="k">ИП</div><div class="v">ИП Скробова Т.В.<br><span style="opacity:.5">реквизиты — вставить</span></div></div>
+    <div class="footer-brand">Langust © 2026</div>
+  </div>
+
+</div>
+</body>
+</html>

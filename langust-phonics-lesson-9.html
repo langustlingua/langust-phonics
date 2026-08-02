@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 9. Взрывные согласные — LANGUST PHONICS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a; --paper:#faf8f3; --paper-2:#ffffff;
+    --yellow:#ffdd45; --yellow-deep:#ffc700;
+    --purple:#6c3ce9; --purple-deep:#4a1fc4;
+    --pink:#ff4d80; --pink-deep:#ff7a5a;
+    --blue:#4c6fff; --green:#17a35a;
+    --line: rgba(10,10,10,.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--ink); font-family:'Manrope',sans-serif; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:560px; margin:0 auto; background:var(--paper-2); min-height:100vh; position:relative; overflow:hidden;}
+  .display{font-family:'Archivo Black',sans-serif; text-transform:uppercase; line-height:.92;}
+
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:20px 22px 0;}
+  .logo-pill{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:800; letter-spacing:.08em; color:#fff; background:var(--ink); padding:8px 14px; border-radius:999px; text-decoration:none;}
+  .logo-pill span{opacity:.55;}
+  .back-pill{font-size:11px; font-weight:700; letter-spacing:.06em; border:1.5px solid var(--ink); padding:8px 16px; border-radius:999px; text-decoration:none; color:var(--ink);}
+
+  .lhero{position:relative; padding:20px 22px 0;}
+  .lhero .crumb{font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--pink-deep); margin-bottom:8px;}
+  .lhero h1{font-size:clamp(42px,12vw,54px); letter-spacing:-.01em;}
+  .lhero .goal{margin-top:14px; font-size:14px; font-weight:600; color:#4a4a4a; line-height:1.5; max-width:340px;}
+
+  .sticker{position:absolute; top:14px; right:18px; width:94px; height:94px; border-radius:50%; background:var(--yellow); display:flex; align-items:center; justify-content:center; text-align:center; transform:rotate(8deg); box-shadow:0 6px 16px rgba(255,199,0,.35);}
+  .sticker span{font-family:'Archivo Black',sans-serif; font-size:12px; line-height:1.15; text-transform:uppercase;}
+
+  .ribbon{margin:20px 0 0; display:inline-flex; align-items:center; gap:8px; background:var(--blue); color:#fff; font-weight:800; font-size:12.5px; letter-spacing:.02em; padding:10px 16px; border-radius:10px; transform:rotate(-2deg);}
+
+  .meta-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;}
+  .meta-chip{background:var(--paper); border:1.5px solid var(--ink); border-radius:10px; padding:8px 12px; font-size:11.5px; font-weight:800;}
+
+  .sound-nav{display:flex; gap:6px; padding:0 22px 4px; margin-top:20px;}
+  .sound-nav a{flex:1; text-align:center; font-family:'Archivo Black',sans-serif; font-size:15px; background:var(--paper); border:1.5px solid var(--ink); border-radius:12px; padding:10px 0; text-decoration:none; color:var(--ink);}
+
+  .section{padding:36px 22px 0;}
+  .section-eyebrow{font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#9a9a9a; margin-bottom:6px;}
+  .section h2{font-size:24px; letter-spacing:-.01em; margin-bottom:10px;}
+  .section-underline{width:54px; height:5px; background:var(--blue); border-radius:99px; margin-bottom:16px;}
+  .body-text{font-size:13.5px; line-height:1.6; color:#3a3a3a; font-weight:500; margin-bottom:12px;}
+
+  .callout{border-radius:14px; padding:14px 16px; margin:14px 0; font-size:13px; font-weight:600; line-height:1.5;}
+  .callout.yellow{background:var(--yellow); color:var(--ink);}
+  .callout.dark{background:var(--ink); color:#fff;}
+  .callout.blue{background:#eaf0ff; color:var(--purple-deep); border:1.5px solid var(--blue);}
+  .callout .tag{display:block; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; opacity:.7; margin-bottom:4px;}
+
+  .table-wrap{overflow-x:auto; margin:14px 0; border:1.5px solid var(--line); border-radius:14px;}
+  table{border-collapse:collapse; width:100%; font-size:12px; min-width:380px;}
+  thead th{background:var(--ink); color:#fff; text-align:left; padding:9px 12px; font-weight:800; text-transform:uppercase; letter-spacing:.02em; font-size:10.5px; white-space:nowrap;}
+  tbody td{padding:9px 12px; border-bottom:1px solid var(--line); font-weight:500; color:#3a3a3a; vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody td:first-child{font-weight:800; color:var(--ink); white-space:nowrap;}
+
+  /* CONSONANT CARD */
+  .cons-card{border:2px solid var(--ink); border-radius:18px; padding:18px; margin-bottom:18px; scroll-margin-top:16px;}
+  .cons-head{display:flex; align-items:center; gap:12px; margin-bottom:12px;}
+  .cons-badge{font-family:'Archivo Black',sans-serif; font-size:22px; color:#fff; width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; flex:none;}
+  .cons-head h3{font-size:15px; font-weight:800; line-height:1.25;}
+  .cons-head p{font-size:11.5px; color:#9a9a9a; font-weight:700;}
+  .voice-pills{display:flex; gap:6px; margin-top:5px;}
+  .voice-pill{font-size:9.5px; font-weight:800; text-transform:uppercase; padding:3px 8px; border-radius:6px; letter-spacing:.02em;}
+  .voice-pill.on{background:var(--ink); color:#fff;}
+  .voice-pill.off{background:var(--paper); color:#9a9a9a; border:1px solid var(--line);}
+
+  .steps{counter-reset:step; margin:12px 0;}
+  .steps div{counter-increment:step; display:flex; gap:10px; padding:6px 0; font-size:12.5px; font-weight:600; color:#3a3a3a; line-height:1.45;}
+  .steps div::before{content:counter(step); font-family:'Archivo Black',sans-serif; font-size:11px; color:#fff; background:var(--ink); width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none;}
+
+  .acc{border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; margin-top:12px;}
+  .acc[open]{border-color:var(--ink);}
+  .acc summary{list-style:none; display:flex; align-items:center; gap:12px; padding:13px 15px; cursor:pointer;}
+  .acc summary::-webkit-details-marker{display:none;}
+  .acc-title{flex:1; font-size:13px; font-weight:800;}
+  .acc-chevron{transition:transform .2s; color:#c9c9c9; flex:none;}
+  .acc[open] .acc-chevron{transform:rotate(180deg); color:var(--ink);}
+  .acc-body{padding:0 15px 15px 15px; font-size:12.5px; color:#4a4a4a; font-weight:500; line-height:1.55;}
+  .acc-body h4{font-size:12px; font-weight:800; color:var(--ink); margin:12px 0 6px; text-transform:uppercase; letter-spacing:.02em;}
+  .acc-body h4:first-child{margin-top:0;}
+
+  .checklist{list-style:none;}
+  .checklist li{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px; font-weight:600;}
+  .checklist li:last-child{border-bottom:none;}
+  .checklist li::before{content:"";width:18px; height:18px; border-radius:6px; border:2px solid var(--ink); flex:none; margin-top:1px;}
+
+  .term-row{display:flex; justify-content:space-between; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); font-size:12.5px;}
+  .term-row:last-child{border-bottom:none;}
+
+  .lesson-nav{display:flex; gap:10px; padding:36px 22px 40px;}
+  .lesson-nav a{flex:1; text-align:center; padding:14px; border-radius:12px; font-weight:800; font-size:12.5px; text-decoration:none;}
+  .lesson-nav .prev{border:1.5px solid var(--ink); color:var(--ink);}
+  .lesson-nav .next{background:var(--ink); color:#fff;}
+
+  .cta-band{margin:36px 22px 0; background:var(--yellow); border-radius:18px; padding:20px;}
+  .cta-band h3{font-family:'Archivo Black',sans-serif; font-size:18px; text-transform:uppercase; margin-bottom:10px;}
+
+  .qa-acc{border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; margin-bottom:10px;}
+  .qa-acc[open]{border-color:var(--ink);}
+  .qa-acc summary{list-style:none; display:flex; align-items:center; gap:12px; padding:13px 15px; cursor:pointer;}
+  .qa-acc summary::-webkit-details-marker{display:none;}
+  .qa-num{font-family:'Archivo Black',sans-serif; font-size:16px; width:24px; flex:none; color:#c9c9c9;}
+  .qa-acc[open] .qa-num{color:var(--pink-deep);}
+  .qa-title{flex:1; font-size:13px; font-weight:800;}
+  .qa-body{padding:0 15px 15px 51px; font-size:12.5px; color:#4a4a4a; font-weight:500; line-height:1.55;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="logo-pill" href="langust-phonics-landing.html">LANGUST <span>· PHONICS</span></a>
+    <a class="back-pill" href="langust-phonics-program.html">← Программа</a>
+  </div>
+
+  <div class="lhero">
+    <div class="sticker"><span>Новый<br>блок:<br>согласные</span></div>
+    <div class="crumb">Блок 4 · Согласные · Урок 9 из 15</div>
+    <h1 class="display">ВЗРЫВНЫЕ<br>СОГЛАСНЫЕ</h1>
+    <p class="goal">p, b, t, d, k, g — воздух блокируется, потом резко прорывается. Главный русский пробел — аспирация: сильный выдох после p, t, k, которого в русском нет вообще.</p>
+    <div class="ribbon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#fff"/></svg>
+      ЗАДУЙ СВЕЧУ — ЭТО И ЕСТЬ АСПИРАЦИЯ
+    </div>
+    <div class="meta-row">
+      <div class="meta-chip">6 звуков</div>
+      <div class="meta-chip">3 пары глухой/звонкий</div>
+      <div class="meta-chip">Аспирация в p, t, k</div>
+    </div>
+  </div>
+
+  <div class="sound-nav">
+    <a href="#s-p">p·b</a><a href="#s-t">t·d</a><a href="#s-k">k·g</a>
+  </div>
+
+  <!-- 9.1 -->
+  <div class="section">
+    <div class="section-eyebrow">9.1</div>
+    <h2>Что такое взрывные</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">Воздух сначала полностью блокируется (смыкание), а затем резко прорывается (взрыв) — как надутый шарик, который лопается.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Глухие (без голоса)</th><th>Звонкие (с голосом)</th></tr></thead>
+      <tbody>
+        <tr><td>p — губно-губной</td><td>b — губно-губной</td></tr>
+        <tr><td>t — альвеолярный</td><td>d — альвеолярный</td></tr>
+        <tr><td>k — велярный</td><td>g — велярный</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout dark"><span class="tag">Почему это важно</span>Аспирация — сильный выдох у p/t/k в начале ударного слога, которого нет в русском. Звонкость в конце слова — в русском полностью оглушается (дуб → дуп), в английском сохраняется. Место образования — t/d/n у альвеол, а не у зубов.</div>
+  </div>
+
+  <!-- SOUND CARDS -->
+  <div class="section">
+
+    <div class="cons-card" id="s-p">
+      <div class="cons-head"><div class="cons-badge" style="background:var(--pink);">p</div><div><h3>[p] — глухой губно-губной</h3><p>pen, apple, stop</p><div class="voice-pills"><span class="voice-pill off">Глухой</span><span class="voice-pill on">Аспирация есть</span></div></div></div>
+      <div class="steps">
+        <div>Плотно сомкните обе губы</div>
+        <div>Накопите воздух за губами</div>
+        <div>Резко разомкните губы — взрыв</div>
+        <div>В начале ударного слога — добавьте сильный выдох (аспирацию)</div>
+      </div>
+      <div class="callout blue"><span class="tag">Как почувствовать аспирацию</span>Поднесите ладонь ко рту. Русское «па» — выдоха не почувствуете. Английское pa [pʰɑ] — почувствуете сильный выдох, будто задуваете свечу.</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Позиция</th><th>Аспирация?</th><th>Пример</th></tr></thead>
+        <tbody>
+          <tr><td>Начало ударного слога</td><td>Да, сильная</td><td>pen [pʰen]</td></tr>
+          <tr><td>После [s]</td><td>Нет</td><td>spoon [spuːn]</td></tr>
+          <tr><td>В конце слова</td><td>Нет (слабая)</td><td>stop [stɒp]</td></tr>
+        </tbody>
+      </table></div>
+      <details class="acc">
+        <summary><div class="acc-title">Упражнения на [p]</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+        <div class="acc-body">
+          <h4>Слова</h4>
+          pen [pʰen] · potato [pʰəˈteɪtoʊ] · apple [ˈæpl̩] · open [ˈoʊpən] · stop [stɒp]
+          <h4>С аспирацией vs без (после s)</h4>
+          pen [pʰen] — pin [pʰɪn]/spin [spɪn] — park [pʰɑrk]/spark [spɑrk]
+          <h4>Скороговорки</h4>
+          Peter Piper picked a peck of pickled peppers.<br>Put the paper on the plate.
+        </div>
+      </details>
+    </div>
+
+    <div class="cons-card">
+      <div class="cons-head"><div class="cons-badge" style="background:var(--pink-deep);">b</div><div><h3>[b] — звонкий губно-губной</h3><p>bee, big, job</p><div class="voice-pills"><span class="voice-pill on">Звонкий</span><span class="voice-pill off">Аспирации нет</span></div></div></div>
+      <div class="steps">
+        <div>Сомкните губы так же, как для [p]</div>
+        <div>Накопите воздух</div>
+        <div>Резко разомкните — взрыв</div>
+        <div>Голосовые связки работают — почувствуйте вибрацию в горле</div>
+      </div>
+      <div class="callout dark"><span class="tag">В конце слова звонкость сохраняется</span>job звучит как [dʒɒb], а не как рус. «джоп». head — [hed], а не «хэт». В английском полного оглушения нет.</div>
+      <details class="acc">
+        <summary><div class="acc-title">Упражнения на [b]</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+        <div class="acc-body">
+          <h4>Слова</h4>
+          bee [biː] · big [bɪɡ] · book [bʊk] · job [dʒɒb] · club [klʌb]
+          <h4>Минимальные пары p vs b</h4>
+          pin — bin · pat — bat · pet — bet
+          <h4>Скороговорки</h4>
+          Betty Botter bought some butter.<br>Big black bears bite big black bugs.
+        </div>
+      </details>
+    </div>
+
+    <div class="cons-card" id="s-t">
+      <div class="cons-head"><div class="cons-badge" style="background:var(--purple);">t</div><div><h3>[t] — глухой альвеолярный</h3><p>ten, table, sit</p><div class="voice-pills"><span class="voice-pill off">Глухой</span><span class="voice-pill on">Аспирация есть</span></div></div></div>
+      <div class="steps">
+        <div>Поставьте кончик языка на альвеолы (не на зубы!)</div>
+        <div>Накопите воздух за преградой</div>
+        <div>Резко оторвите язык — взрыв</div>
+        <div>В начале ударного слога — добавьте аспирацию</div>
+      </div>
+      <div class="callout blue"><span class="tag">Главное отличие от русского</span>Русский [т] — язык у зубов. Английский [t] — язык на альвеолах (бугорках). Пощупайте их языком и скажите «т-т-т-т».</div>
+      <div class="callout yellow"><span class="tag">Flapping — только в AmE</span>Между гласными [t] превращается в быстрый [ɾ]: latter [ˈlætə] → [ˈlæɾər], water → [ˈwɔːɾər]. <b>В Global English мы НЕ используем flapping</b>, чтобы не путать latter и ladder.</div>
+      <details class="acc">
+        <summary><div class="acc-title">Упражнения на [t]</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+        <div class="acc-body">
+          <h4>Слова</h4>
+          ten [tʰen] · table [ˈtʰeɪbl̩] · stop [stɒp] · letter [ˈletər] · sit [sɪt]
+          <h4>Минимальные пары t vs d</h4>
+          ten — den · tip — dip · bet — bed
+          <h4>Скороговорки</h4>
+          Ten tiny tyres tied to a tree.<br>The teacher told the student to stop talking.
+        </div>
+      </details>
+    </div>
+
+    <div class="cons-card">
+      <div class="cons-head"><div class="cons-badge" style="background:var(--purple-deep);">d</div><div><h3>[d] — звонкий альвеолярный</h3><p>day, door, bed</p><div class="voice-pills"><span class="voice-pill on">Звонкий</span><span class="voice-pill off">Аспирации нет</span></div></div></div>
+      <div class="steps">
+        <div>Кончик языка на альвеолах</div>
+        <div>Накопите воздух</div>
+        <div>Резко оторвите язык — взрыв</div>
+        <div>Голосовые связки работают</div>
+      </div>
+      <div class="callout blue"><span class="tag">В конце слова</span>Как и [b]/[g], звонкость сохраняется — bed звучит [bed], а не рус. «бэт».</div>
+      <details class="acc">
+        <summary><div class="acc-title">Упражнения на [d]</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+        <div class="acc-body">
+          <h4>Слова</h4>
+          day [deɪ] · do [duː] · door [dɔːr] · good [ɡʊd] · bed [bed]
+          <h4>Минимальные пары t vs d</h4>
+          tin — din · tie — die · write — ride
+          <h4>Скороговорки</h4>
+          Daddy did the dirty dishes.<br>David's dog dug a deep hole in the garden.
+        </div>
+      </details>
+    </div>
+
+    <div class="cons-card" id="s-k">
+      <div class="cons-head"><div class="cons-badge" style="background:var(--green);">k</div><div><h3>[k] — глухой велярный</h3><p>cat, school, book</p><div class="voice-pills"><span class="voice-pill off">Глухой</span><span class="voice-pill on">Аспирация есть</span></div></div></div>
+      <div class="steps">
+        <div>Поднимите заднюю часть языка к мягкому нёбу</div>
+        <div>Накопите воздух</div>
+        <div>Резко оторвите язык — взрыв</div>
+        <div>В начале ударного слога — добавьте аспирацию</div>
+      </div>
+      <div class="callout blue"><span class="tag">Отличие от русского «к»</span>Русский [к] — без выдоха, средней напряжённости. Английский [k] — с сильной аспирацией в начале ударного слога.</div>
+      <details class="acc">
+        <summary><div class="acc-title">Упражнения на [k]</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+        <div class="acc-body">
+          <h4>Слова</h4>
+          cat [kʰæt] · keep [kʰiːp] · school [skuːl] · book [bʊk] · look [lʊk]
+          <h4>Минимальные пары k vs g</h4>
+          came — game · coat — goat · back — bag
+          <h4>Скороговорки</h4>
+          A clever cook can cook cakes.<br>Keep the cat in the kitchen.
+        </div>
+      </details>
+    </div>
+
+    <div class="cons-card">
+      <div class="cons-head"><div class="cons-badge" style="background:#0d7a3f;">g</div><div><h3>[g] — звонкий велярный</h3><p>go, good, dog</p><div class="voice-pills"><span class="voice-pill on">Звонкий</span><span class="voice-pill off">Аспирации нет</span></div></div></div>
+      <div class="steps">
+        <div>Задняя часть языка к мягкому нёбу</div>
+        <div>Накопите воздух</div>
+        <div>Резко оторвите язык — взрыв</div>
+        <div>Голосовые связки работают</div>
+      </div>
+      <div class="callout blue"><span class="tag">В конце слова</span>dog звучит [dɒɡ], звонкость сохраняется, а не переходит в [к], как в русском «рог» → «рок».</div>
+      <details class="acc">
+        <summary><div class="acc-title">Упражнения на [g]</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+        <div class="acc-body">
+          <h4>Слова</h4>
+          go [ɡoʊ] · good [ɡʊd] · bag [bæɡ] · dog [dɒɡ] · big [bɪɡ]
+          <h4>Минимальные пары k vs g</h4>
+          cap — gap · pick — pig · tack — tag
+          <h4>Скороговорки</h4>
+          Good girls go to the garden.<br>A grey goose and a grey gander.
+        </div>
+      </details>
+    </div>
+
+  </div>
+
+  <!-- 9.8 -->
+  <div class="section">
+    <div class="section-eyebrow">9.8</div>
+    <h2>Сравнительная таблица</h2>
+    <div class="section-underline"></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Звук</th><th>Где</th><th>Голос</th><th>Аспирация</th><th>Пример</th></tr></thead>
+      <tbody>
+        <tr><td>p</td><td>Губы</td><td>Глухой</td><td>Да</td><td>pen</td></tr>
+        <tr><td>b</td><td>Губы</td><td>Звонкий</td><td>Нет</td><td>bee</td></tr>
+        <tr><td>t</td><td>Альвеолы</td><td>Глухой</td><td>Да</td><td>ten</td></tr>
+        <tr><td>d</td><td>Альвеолы</td><td>Звонкий</td><td>Нет</td><td>day</td></tr>
+        <tr><td>k</td><td>Мягкое нёбо</td><td>Глухой</td><td>Да</td><td>cat</td></tr>
+        <tr><td>g</td><td>Мягкое нёбо</td><td>Звонкий</td><td>Нет</td><td>go</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 9.9 -->
+  <div class="section">
+    <div class="section-eyebrow">9.9</div>
+    <h2>Русский vs английский</h2>
+    <div class="section-underline"></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Звук</th><th>Русский</th><th>Английский</th><th>Отличие</th></tr></thead>
+      <tbody>
+        <tr><td>p</td><td>Без аспирации</td><td>С аспирацией в начале ударного слога</td><td>Аспирация</td></tr>
+        <tr><td>b</td><td>Оглушается в конце</td><td>Сохраняет звонкость</td><td>Звонкость в конце</td></tr>
+        <tr><td>t / d</td><td>Язык у зубов</td><td>Язык на альвеолах</td><td>Место образования</td></tr>
+        <tr><td>k</td><td>Без аспирации</td><td>С аспирацией в начале ударного слога</td><td>Аспирация</td></tr>
+        <tr><td>g</td><td>Оглушается в конце</td><td>Сохраняет звонкость</td><td>Звонкость в конце</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 9.10 -->
+  <div class="section">
+    <div class="section-eyebrow">9.10</div>
+    <h2>Практические упражнения</h2>
+    <div class="section-underline"></div>
+
+    <details class="acc">
+      <summary><div class="acc-title">1. Определите звук по описанию</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">Губно-губной глухой с аспирацией · губно-губной звонкий без аспирации · альвеолярный глухой с аспирацией · альвеолярный звонкий без аспирации · велярный глухой с аспирацией · велярный звонкий без аспирации.
+        <div class="callout blue" style="margin-top:8px;"><span class="tag">Ответы</span>p, b, t, d, k, g</div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">2. Минимальные пары (все взрывные)</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">p vs b: pin—bin, pat—bat, pet—bet<br>t vs d: ten—den, tip—dip, tie—die<br>k vs g: coat—goat, back—bag, pick—pig</div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">3. Есть ли аспирация?</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">pen, spin, ten, stop, cat, school, potato, apple, open — где есть аспирация?
+        <div class="callout blue" style="margin-top:8px;"><span class="tag">Ответы</span>Да, Нет, Да, Нет, Да, Нет, Да (первый p), Нет, Нет</div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">4. Звонкость в конце слова</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">job (b — звонкий), bed (d — звонкий), dog (g — звонкий), stop (p — глухой), sit (t — глухой), back (k — глухой).</div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">5. Скороговорки — все взрывные</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">Peter picked a peck of pickled peppers (p) · Betty Botter bought some butter (b) · Ten tiny tyres tied to a tree (t) · Daddy did the dirty dishes (d) · A clever cook can cook cakes (k) · Good girls go to the garden (g)</div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">6. Спонтанная речь: моё утро</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">Опиши своё обычное утро (30–60 секунд, без текста), используя минимум 5 слов со взрывными: get up, take, cook, table, bag, cat/dog. Запиши на диктофон — слышна ли аспирация на p/t/k в начале ударных слогов?
+        <div class="callout yellow" style="margin-top:8px;"><span class="tag">Ориентир</span>«I get up, take a shower, and cook breakfast. Then I pack my bag and go to work.» — придумай свой вариант, это только пример структуры.</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 9.11 -->
+  <div class="cta-band">
+    <h3>Домашнее задание</h3>
+    <ul class="checklist">
+      <li>Выучить все 6 взрывных звуков, тренировка перед зеркалом 5–10 минут в день</li>
+      <li>Записать произношение pen, bee, ten, day, cat, go — сравнить с образцом</li>
+      <li>Тренировать аспирацию: ладонь ко рту, произносить p/t/k в начале слов с сильным выдохом</li>
+      <li>Тренировать звонкость в конце: job, bed, dog — сохраняя звонкость последнего согласного</li>
+      <li>Прочитать все скороговорки</li>
+    </ul>
+  </div>
+
+  <!-- 9.12-9.13 -->
+  <div class="section">
+    <div class="section-eyebrow">9.12 — 9.13</div>
+    <h2>Контрольные вопросы</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">Тапните вопрос, чтобы увидеть ответ.</p>
+
+    <details class="qa-acc"><summary><div class="qa-num">1</div><div class="qa-title">Что такое взрывные согласные?</div></summary><div class="qa-body">Звуки, при которых воздух сначала полностью блокируется, а затем резко прорывается.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">2</div><div class="qa-title">Какие звуки взрывные в английском?</div></summary><div class="qa-body">6: глухие p, t, k и звонкие b, d, g.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">3</div><div class="qa-title">Что такое аспирация? В каких звуках есть?</div></summary><div class="qa-body">Сильный выдох после глухого взрывного. Есть в p, t, k в начале ударного слога.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">4</div><div class="qa-title">В каких позициях есть аспирация?</div></summary><div class="qa-body">В начале ударного слога (pen, ten, cat) и перед ударным гласным (appear, potato).</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">5</div><div class="qa-title">В каких позициях аспирации нет?</div></summary><div class="qa-body">После [s] (spin, stop, school), в конце слова (stop, sit, back), перед согласным (apple, letter).</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">6</div><div class="qa-title">Чем английский [t] отличается от русского?</div></summary><div class="qa-body">Кончик языка на альвеолах (не у зубов) + аспирация в начале ударного слога.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">7</div><div class="qa-title">Что такое flapping и где встречается?</div></summary><div class="qa-body">Замена [t] на [ɾ] между гласными (latter → [ˈlæɾər]). Только в американском английском.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">8</div><div class="qa-title">Как звучат звонкие взрывные в конце слова?</div></summary><div class="qa-body">Сохраняют звонкость (хотя она ослабевает) — в отличие от русского, где они полностью оглушаются.</div></details>
+  </div>
+
+  <!-- SOUND IN FLOW -->
+  <div class="section">
+    <div class="section-eyebrow">Бонус</div>
+    <h2>Звук в потоке речи</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">Аспирация у p/t/k появляется только на УДАРНОМ слоге — при смещении ударения в однокоренных словах аспирация «переезжает» вместе с ним.</p>
+    <div class="callout dark"><span class="tag">Пример</span>photograph [ˈfoʊtəɡrɑːf] — аспирация на первом [f]/[t] слоге. photography [fəˈtɒɡrəfi] — ударение сместилось на второй слог, и там же теперь основная сила выдоха, а первый слог ослаблен.</div>
+  </div>
+
+  <!-- ПЕРЕХОД -->
+  <div class="section">
+    <div class="section-eyebrow">Дальше</div>
+    <h2>Переход к уроку 10</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">В следующем уроке — щелевые (фрикативные) согласные: глухие [f], [θ], [s], [ʃ], [h] и звонкие [v], [ð], [z], [ʒ]. Особое внимание — межзубным [θ] и [ð], самым трудным звукам для русских.</p>
+    <div class="callout yellow"><span class="tag">Домашнее задание к уроку 10</span>Потренируйтесь ставить язык между зубами. Произнесите think и this перед зеркалом.</div>
+  </div>
+
+  <div class="lesson-nav">
+    <a class="prev" href="langust-phonics-lesson-8.html">← Урок 8</a>
+    <a class="next" href="langust-phonics-lesson-10.html">Урок 10 →</a>
+  </div>
+
+</div>
+
+<style>
+  .say-btn{background:none; border:none; padding:0; margin:0; font:inherit; font-weight:800; color:var(--purple-deep); cursor:pointer; text-decoration:underline dotted; text-underline-offset:2px;}
+  .say-btn:active{color:var(--pink-deep);}
+</style>
+<script>
+(function(){
+  function speakWord(w){
+    if(!('speechSynthesis' in window)) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(w);
+      u.lang = 'en-US';
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  window.speakWord = speakWord;
+  function enhance(){
+    document.querySelectorAll('.acc-body').forEach(function(el){
+      el.innerHTML = el.innerHTML.replace(/([A-Za-zʼ]{2,})(\s*\[[^\]<>]+\])/g, function(m, word, ipa){
+        var safe = word.replace(/'/g, "\\'");
+        return '<button type="button" class="say-btn" onclick="speakWord(\'' + safe + '\')">\uD83D\uDD0A ' + word + '</button>' + ipa;
+      });
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', enhance);
+  }else{
+    enhance();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Программа курса — LANGUST PHONICS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --paper:#faf8f3;
+    --paper-2:#ffffff;
+    --yellow:#ffdd45;
+    --yellow-deep:#ffc700;
+    --purple:#6c3ce9;
+    --purple-deep:#4a1fc4;
+    --pink:#ff4d80;
+    --pink-deep:#ff7a5a;
+    --blue:#4c6fff;
+    --green:#17a35a;
+    --line: rgba(10,10,10,.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--ink); font-family:'Manrope',sans-serif; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:520px; margin:0 auto; background:var(--paper-2); min-height:100vh;}
+  .display{font-family:'Archivo Black',sans-serif; text-transform:uppercase; line-height:.9;}
+
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:22px 22px 0;}
+  .logo-pill{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:800; letter-spacing:.08em; color:#fff; background:var(--ink); padding:8px 14px; border-radius:999px; text-decoration:none;}
+  .logo-pill span{opacity:.55;}
+  .back-pill{font-size:11px; font-weight:700; letter-spacing:.06em; border:1.5px solid var(--ink); padding:8px 16px; border-radius:999px; text-transform:uppercase; text-decoration:none; color:var(--ink);}
+
+  .hero{padding:20px 22px 8px;}
+  .hero .display{font-size:clamp(46px,14vw,60px); letter-spacing:-.01em;}
+  .hero-sub{margin-top:12px; font-size:14px; font-weight:600; color:#5c5c5c; line-height:1.5; max-width:340px;}
+  .stat-row{display:flex; gap:10px; margin-top:18px;}
+  .stat-chip{background:var(--paper); border:1.5px solid var(--ink); border-radius:12px; padding:10px 12px; flex:1; text-align:center;}
+  .stat-chip .n{font-family:'Archivo Black',sans-serif; font-size:20px;}
+  .stat-chip .l{font-size:9.5px; font-weight:700; text-transform:uppercase; color:#8a8a8a; letter-spacing:.03em;}
+
+  .block-header{margin:36px 22px 14px; display:flex; align-items:center; gap:12px;}
+  .block-badge{font-family:'Archivo Black',sans-serif; font-size:22px; color:#fff; width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex:none;}
+  .block-title h3{font-size:16px; font-weight:800; text-transform:uppercase; letter-spacing:.01em;}
+  .block-title p{font-size:11.5px; color:#8a8a8a; font-weight:600;}
+
+  .b1{background:var(--ink);} .b2{background:var(--pink);} .b3{background:var(--purple);} .b4{background:var(--green);} .b5{background:var(--blue);}
+
+  .lesson-list{padding:0 22px; display:flex; flex-direction:column; gap:10px;}
+  details.lesson{border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#fff;}
+  details.lesson[open]{border-color:var(--ink);}
+  summary.lesson-head{list-style:none; display:flex; align-items:center; gap:12px; padding:14px 16px; cursor:pointer;}
+  summary.lesson-head::-webkit-details-marker{display:none;}
+  .lesson-num{font-family:'Archivo Black',sans-serif; font-size:17px; width:30px; flex:none; color:#c9c9c9;}
+  details.lesson[open] .lesson-num{color:var(--ink);}
+  .lesson-title{flex:1;}
+  .lesson-title h4{font-size:13.5px; font-weight:800; line-height:1.3;}
+  .lesson-status{font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; padding:4px 8px; border-radius:6px; background:var(--paper); color:#9a9a9a; flex:none;}
+  .lesson-status.ready{background:var(--green); color:#fff;}
+  .chevron{transition:transform .2s ease; flex:none; color:#c9c9c9;}
+  details.lesson[open] .chevron{transform:rotate(180deg); color:var(--ink);}
+
+  .lesson-body{padding:0 16px 16px 58px;}
+  .lesson-body .goal{font-size:12.5px; font-weight:600; color:#4a4a4a; line-height:1.5; margin-bottom:10px;}
+  .sound-chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .sound-chip{font-family:'Archivo Black',sans-serif; font-size:12px; text-transform:none; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:4px 9px;}
+
+  .cta-band{margin:44px 22px 0; background:var(--yellow); border-radius:18px; padding:22px 20px; text-align:left;}
+  .cta-band h3{font-family:'Archivo Black',sans-serif; font-size:20px; text-transform:uppercase; margin-bottom:8px; line-height:1.05;}
+  .cta-band p{font-size:12.5px; font-weight:600; margin-bottom:14px; max-width:280px; line-height:1.4;}
+  .cta-band a{display:inline-flex; background:var(--ink); color:#fff; font-weight:800; font-size:13px; padding:12px 18px; border-radius:10px; text-decoration:none;}
+
+  .footer-note{padding:26px 22px 40px; text-align:center; font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#c0c0c0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="logo-pill" href="langust-phonics-landing.html">LANGUST <span>· PHONICS</span></a>
+    <a class="back-pill" href="langust-phonics-landing.html">← На главную</a>
+  </div>
+
+  <div class="hero">
+    <h1 class="display">ПРОГРАММА<br>КУРСА</h1>
+    <p class="hero-sub">Методика Аракина в современной подаче: British English, American English и Global English — что выбрать и почему, в каждом уроке.</p>
+    <div class="stat-row">
+      <div class="stat-chip"><div class="n">5</div><div class="l">Блоков</div></div>
+      <div class="stat-chip"><div class="n">15</div><div class="l">Уроков</div></div>
+      <div class="stat-chip"><div class="n">44</div><div class="l">Звука</div></div>
+    </div>
+  </div>
+
+  <!-- BLOCK 1 -->
+  <div class="block-header">
+    <div class="block-badge b1">1</div>
+    <div class="block-title"><h3>Введение в фонетику</h3><p>Речевой аппарат, система координат</p></div>
+  </div>
+  <div class="lesson-list">
+    <details class="lesson" open>
+      <summary class="lesson-head">
+        <div class="lesson-num">01</div>
+        <div class="lesson-title"><h4>Органы речи. Артикуляционная гимнастика</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Познакомить с устройством речевого аппарата и выработать базовые артикуляционные навыки — 10 упражнений перед зеркалом.</p>
+        <div class="sound-chips"><span class="sound-chip">схема органов речи</span><span class="sound-chip">артикуляционная гимнастика</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-1.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">02</div>
+        <div class="lesson-title"><h4>Классификация звуков. Фонема. Транскрипция</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Дать систему координат для работы со звуками: фонема, классификация гласных и согласных, IPA, ключевые различия BrE/AmE и принципы Global English.</p>
+        <div class="sound-chips"><span class="sound-chip">фонема</span><span class="sound-chip">IPA</span><span class="sound-chip">BrE vs AmE</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-2.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- BLOCK 2 -->
+  <div class="block-header">
+    <div class="block-badge b2">2</div>
+    <div class="block-title"><h3>Гласные звуки</h3><p>Монофтонги: передний, задний, средний ряд</p></div>
+  </div>
+  <div class="lesson-list">
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">03</div>
+        <div class="lesson-title"><h4>Гласные переднего ряда</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Отработать артикуляцию гласных переднего ряда, не путая по долготе и напряжённости.</p>
+        <div class="sound-chips"><span class="sound-chip">iː</span><span class="sound-chip">ɪ</span><span class="sound-chip">e</span><span class="sound-chip">æ</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-3.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">04</div>
+        <div class="lesson-title"><h4>Гласные заднего ряда</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Отработать гласные заднего ряда с акцентом на ключевое различие BrE/AmE — [ɒ] есть в британском и отсутствует в американском.</p>
+        <div class="sound-chips"><span class="sound-chip">ɑː</span><span class="sound-chip">ɒ</span><span class="sound-chip">ɔː</span><span class="sound-chip">ʊ</span><span class="sound-chip">uː</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-4.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">05</div>
+        <div class="lesson-title"><h4>Гласные среднего ряда</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Отработать гласные среднего ряда с особым вниманием к нейтральному [ə] — самому частому звуку в английском.</p>
+        <div class="sound-chips"><span class="sound-chip">ʌ</span><span class="sound-chip">ɜː</span><span class="sound-chip">ə</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-5.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- BLOCK 3 -->
+  <div class="block-header">
+    <div class="block-badge b3">3</div>
+    <div class="block-title"><h3>Дифтонги</h3><p>Скользящие гласные</p></div>
+  </div>
+  <div class="lesson-list">
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">06</div>
+        <div class="lesson-title"><h4>Дифтонги с движением к [ɪ]</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Отработать дифтонги с движением к [ɪ] — второй элемент должен быть слабым скольжением, а не полным звуком.</p>
+        <div class="sound-chips"><span class="sound-chip">eɪ</span><span class="sound-chip">aɪ</span><span class="sound-chip">ɔɪ</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-6.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">07</div>
+        <div class="lesson-title"><h4>Дифтонги с движением к [ʊ]</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Отработать дифтонги с движением к [ʊ]. Для Global English выбираем американский [oʊ] — он ближе к русскому и легче произносится.</p>
+        <div class="sound-chips"><span class="sound-chip">əʊ / oʊ</span><span class="sound-chip">aʊ</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-7.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">08</div>
+        <div class="lesson-title"><h4>Центрирующие дифтонги</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Отработать дифтонги с движением к [ə]. В американском варианте часто заменяются на ротический [r].</p>
+        <div class="sound-chips"><span class="sound-chip">ɪə</span><span class="sound-chip">eə</span><span class="sound-chip">ʊə</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-8.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- BLOCK 4 -->
+  <div class="block-header">
+    <div class="block-badge b4">4</div>
+    <div class="block-title"><h3>Согласные</h3><p>По способу и месту образования</p></div>
+  </div>
+  <div class="lesson-list">
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">09</div>
+        <div class="lesson-title"><h4>Взрывные согласные</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Отработать взрывные согласные с учётом аспирации и позиционных изменений — ключевая ошибка русских: звучат как русские п/т/к без выдоха.</p>
+        <div class="sound-chips"><span class="sound-chip">p</span><span class="sound-chip">b</span><span class="sound-chip">t</span><span class="sound-chip">d</span><span class="sound-chip">k</span><span class="sound-chip">g</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-9.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">10</div>
+        <div class="lesson-title"><h4>Щелевые согласные</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Отработать фрикативные согласные, включая межзубные [θ]/[ð] — звуков, которых нет в русском языке.</p>
+        <div class="sound-chips"><span class="sound-chip">f</span><span class="sound-chip">v</span><span class="sound-chip">θ</span><span class="sound-chip">ð</span><span class="sound-chip">s</span><span class="sound-chip">z</span><span class="sound-chip">ʃ</span><span class="sound-chip">ʒ</span><span class="sound-chip">h</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-10.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">11</div>
+        <div class="lesson-title"><h4>Аффрикаты</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Отработать аффрикаты — звуки, начинающиеся как взрывные и заканчивающиеся как щелевые, произносятся слитно.</p>
+        <div class="sound-chips"><span class="sound-chip">tʃ</span><span class="sound-chip">dʒ</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-11.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">12</div>
+        <div class="lesson-title"><h4>Носовые сонанты</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Отработать носовые согласные, особое внимание — [ŋ], которого нет в русском языке как отдельной фонемы.</p>
+        <div class="sound-chips"><span class="sound-chip">m</span><span class="sound-chip">n</span><span class="sound-chip">ŋ</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-12.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">13</div>
+        <div class="lesson-title"><h4>Аппроксиманты</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Отработать [l], [r], [w], [j] — особое внимание [r] (ключевое различие BrE/AmE, для Global English выбираем ротический американский вариант) и светлому/тёмному [l].</p>
+        <div class="sound-chips"><span class="sound-chip">l</span><span class="sound-chip">r</span><span class="sound-chip">w</span><span class="sound-chip">j</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-13.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- BLOCK 5 -->
+  <div class="block-header">
+    <div class="block-badge b5">5</div>
+    <div class="block-title"><h3>Интонация и ритм</h3><p>Мелодика и связная речь</p></div>
+  </div>
+  <div class="lesson-list">
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">14</div>
+        <div class="lesson-title"><h4>Интонация: BrE vs AmE</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Познакомить с ключевыми различиями в интонации британского и американского вариантов — в общих вопросах, перечислении, эмоциональности.</p>
+        <div class="sound-chips"><span class="sound-chip">rise / fall</span><span class="sound-chip">fall-rise</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-14.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+    <details class="lesson">
+      <summary class="lesson-head">
+        <div class="lesson-num">15</div>
+        <div class="lesson-title"><h4>Ритм и словесное ударение</h4></div>
+        <div class="lesson-status ready">Готов</div>
+        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="lesson-body">
+        <p class="goal">Отработать ритмическую структуру английского предложения: редукцию безударных гласных и словесное ударение (в т.ч. различия BrE/AmE).</p>
+        <div class="sound-chips"><span class="sound-chip">редукция</span><span class="sound-chip">ударение</span></div>
+        <div class="sound-chips" style="margin-top:10px;"><a href="langust-phonics-lesson-15.html" style="font-family:'Archivo Black',sans-serif; font-size:11px; text-transform:uppercase; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none;">Открыть урок →</a></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="cta-band">
+    <h3>Курс полностью готов — все 15 уроков</h3>
+    <p>44 звука, интонация и ритм — от артикуляционной гимнастики до живой беглой речи. Начни с урока 1 или продолжи с того, на чём остановился.</p>
+    <a href="langust-phonics-lesson-1.html">Открыть урок 1 →</a>
+  </div>
+
+  <div class="footer-note">Langust Phonics · Программа курса</div>
+
+</div>
+</body>
+</html>

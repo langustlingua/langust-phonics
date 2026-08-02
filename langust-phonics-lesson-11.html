@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 11. Аффрикаты — LANGUST PHONICS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a; --paper:#faf8f3; --paper-2:#ffffff;
+    --yellow:#ffdd45; --yellow-deep:#ffc700;
+    --purple:#6c3ce9; --purple-deep:#4a1fc4;
+    --pink:#ff4d80; --pink-deep:#ff7a5a;
+    --blue:#4c6fff; --green:#17a35a;
+    --line: rgba(10,10,10,.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--ink); font-family:'Manrope',sans-serif; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:560px; margin:0 auto; background:var(--paper-2); min-height:100vh; position:relative; overflow:hidden;}
+  .display{font-family:'Archivo Black',sans-serif; text-transform:uppercase; line-height:.92;}
+
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:20px 22px 0;}
+  .logo-pill{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:800; letter-spacing:.08em; color:#fff; background:var(--ink); padding:8px 14px; border-radius:999px; text-decoration:none;}
+  .logo-pill span{opacity:.55;}
+  .back-pill{font-size:11px; font-weight:700; letter-spacing:.06em; border:1.5px solid var(--ink); padding:8px 16px; border-radius:999px; text-decoration:none; color:var(--ink);}
+
+  .lhero{position:relative; padding:20px 22px 0;}
+  .lhero .crumb{font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--pink-deep); margin-bottom:8px;}
+  .lhero h1{font-size:clamp(44px,12.5vw,56px); letter-spacing:-.01em;}
+  .lhero .goal{margin-top:14px; font-size:14px; font-weight:600; color:#4a4a4a; line-height:1.5; max-width:340px;}
+
+  .sticker{position:absolute; top:14px; right:18px; width:94px; height:94px; border-radius:50%; background:var(--yellow); display:flex; align-items:center; justify-content:center; text-align:center; transform:rotate(8deg); box-shadow:0 6px 16px rgba(255,199,0,.35);}
+  .sticker span{font-family:'Archivo Black',sans-serif; font-size:12px; line-height:1.15; text-transform:uppercase;}
+
+  .ribbon{margin:20px 0 0; display:inline-flex; align-items:center; gap:8px; background:var(--blue); color:#fff; font-weight:800; font-size:12.5px; letter-spacing:.02em; padding:10px 16px; border-radius:10px; transform:rotate(-2deg);}
+
+  .meta-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:18px;}
+  .meta-chip{background:var(--paper); border:1.5px solid var(--ink); border-radius:10px; padding:8px 12px; font-size:11.5px; font-weight:800;}
+
+  .section{padding:36px 22px 0;}
+  .section-eyebrow{font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#9a9a9a; margin-bottom:6px;}
+  .section h2{font-size:24px; letter-spacing:-.01em; margin-bottom:10px;}
+  .section-underline{width:54px; height:5px; background:var(--blue); border-radius:99px; margin-bottom:16px;}
+  .body-text{font-size:13.5px; line-height:1.6; color:#3a3a3a; font-weight:500; margin-bottom:12px;}
+
+  .callout{border-radius:14px; padding:14px 16px; margin:14px 0; font-size:13px; font-weight:600; line-height:1.5;}
+  .callout.yellow{background:var(--yellow); color:var(--ink);}
+  .callout.dark{background:var(--ink); color:#fff;}
+  .callout.blue{background:#eaf0ff; color:var(--purple-deep); border:1.5px solid var(--blue);}
+  .callout .tag{display:block; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; opacity:.7; margin-bottom:4px;}
+
+  .table-wrap{overflow-x:auto; margin:14px 0; border:1.5px solid var(--line); border-radius:14px;}
+  table{border-collapse:collapse; width:100%; font-size:12px; min-width:380px;}
+  thead th{background:var(--ink); color:#fff; text-align:left; padding:9px 12px; font-weight:800; text-transform:uppercase; letter-spacing:.02em; font-size:10.5px; white-space:nowrap;}
+  tbody td{padding:9px 12px; border-bottom:1px solid var(--line); font-weight:500; color:#3a3a3a; vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody td:first-child{font-weight:800; color:var(--ink); white-space:nowrap;}
+
+  .cons-card{border:2px solid var(--ink); border-radius:18px; padding:18px; margin-bottom:18px;}
+  .cons-head{display:flex; align-items:center; gap:12px; margin-bottom:12px;}
+  .cons-badge{font-family:'Archivo Black',sans-serif; font-size:19px; color:#fff; width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; flex:none;}
+  .cons-head h3{font-size:15px; font-weight:800; line-height:1.25;}
+  .cons-head p{font-size:11.5px; color:#9a9a9a; font-weight:700;}
+  .voice-pills{display:flex; gap:6px; margin-top:5px; flex-wrap:wrap;}
+  .voice-pill{font-size:9.5px; font-weight:800; text-transform:uppercase; padding:3px 8px; border-radius:6px; letter-spacing:.02em;}
+  .voice-pill.on{background:var(--ink); color:#fff;}
+  .voice-pill.off{background:var(--paper); color:#9a9a9a; border:1px solid var(--line);}
+
+  .fusion{display:flex; align-items:center; justify-content:center; gap:10px; background:var(--paper); border-radius:14px; padding:18px 10px; margin-bottom:14px;}
+  .fusion-node{display:flex; flex-direction:column; align-items:center; gap:6px;}
+  .fusion-circle{font-family:'Archivo Black',sans-serif; color:#fff; display:flex; align-items:center; justify-content:center; border-radius:50%; width:46px; height:46px; font-size:16px;}
+  .fusion-label{font-size:9.5px; font-weight:800; text-transform:uppercase; color:#9a9a9a; letter-spacing:.03em;}
+  .fusion-plus{font-family:'Archivo Black',sans-serif; font-size:18px; color:#c9c9c9;}
+  .fusion-eq{font-family:'Archivo Black',sans-serif; font-size:18px; color:#c9c9c9;}
+  .fusion-result{font-family:'Archivo Black',sans-serif; color:#fff; display:flex; align-items:center; justify-content:center; border-radius:50%; width:56px; height:56px; font-size:19px;}
+
+  .steps{counter-reset:step; margin:12px 0;}
+  .steps div{counter-increment:step; display:flex; gap:10px; padding:6px 0; font-size:12.5px; font-weight:600; color:#3a3a3a; line-height:1.45;}
+  .steps div::before{content:counter(step); font-family:'Archivo Black',sans-serif; font-size:11px; color:#fff; background:var(--ink); width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none;}
+
+  .acc{border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; margin-top:12px;}
+  .acc[open]{border-color:var(--ink);}
+  .acc summary{list-style:none; display:flex; align-items:center; gap:12px; padding:13px 15px; cursor:pointer;}
+  .acc summary::-webkit-details-marker{display:none;}
+  .acc-title{flex:1; font-size:13px; font-weight:800;}
+  .acc-chevron{transition:transform .2s; color:#c9c9c9; flex:none;}
+  .acc[open] .acc-chevron{transform:rotate(180deg); color:var(--ink);}
+  .acc-body{padding:0 15px 15px 15px; font-size:12.5px; color:#4a4a4a; font-weight:500; line-height:1.55;}
+  .acc-body h4{font-size:12px; font-weight:800; color:var(--ink); margin:12px 0 6px; text-transform:uppercase; letter-spacing:.02em;}
+  .acc-body h4:first-child{margin-top:0;}
+
+  .checklist{list-style:none;}
+  .checklist li{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--line); font-size:13px; font-weight:600;}
+  .checklist li:last-child{border-bottom:none;}
+  .checklist li::before{content:"";width:18px; height:18px; border-radius:6px; border:2px solid var(--ink); flex:none; margin-top:1px;}
+
+  .lesson-nav{display:flex; gap:10px; padding:36px 22px 40px;}
+  .lesson-nav a{flex:1; text-align:center; padding:14px; border-radius:12px; font-weight:800; font-size:12.5px; text-decoration:none;}
+  .lesson-nav .prev{border:1.5px solid var(--ink); color:var(--ink);}
+  .lesson-nav .next{background:var(--ink); color:#fff;}
+
+  .cta-band{margin:36px 22px 0; background:var(--yellow); border-radius:18px; padding:20px;}
+  .cta-band h3{font-family:'Archivo Black',sans-serif; font-size:18px; text-transform:uppercase; margin-bottom:10px;}
+
+  .qa-acc{border:1.5px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; margin-bottom:10px;}
+  .qa-acc[open]{border-color:var(--ink);}
+  .qa-acc summary{list-style:none; display:flex; align-items:center; gap:12px; padding:13px 15px; cursor:pointer;}
+  .qa-acc summary::-webkit-details-marker{display:none;}
+  .qa-num{font-family:'Archivo Black',sans-serif; font-size:16px; width:24px; flex:none; color:#c9c9c9;}
+  .qa-acc[open] .qa-num{color:var(--pink-deep);}
+  .qa-title{flex:1; font-size:13px; font-weight:800;}
+  .qa-body{padding:0 15px 15px 51px; font-size:12.5px; color:#4a4a4a; font-weight:500; line-height:1.55;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="logo-pill" href="langust-phonics-landing.html">LANGUST <span>· PHONICS</span></a>
+    <a class="back-pill" href="langust-phonics-program.html">← Программа</a>
+  </div>
+
+  <div class="lhero">
+    <div class="sticker"><span>Всего<br>2<br>звука</span></div>
+    <div class="crumb">Блок 4 · Согласные · Урок 11 из 15</div>
+    <h1 class="display">АФФРИКАТЫ</h1>
+    <p class="goal">tʃ и dʒ — звуки, которые начинаются как взрывные, а заканчиваются как щелевые. Произносятся слитно, как один звук — не разделяйте их на два.</p>
+    <div class="ribbon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#fff"/></svg>
+      ВЗРЫВ + ЩЕЛЬ = ОДИН ЗВУК
+    </div>
+    <div class="meta-row">
+      <div class="meta-chip">2 звука</div>
+      <div class="meta-chip">tʃ ≈ рус. «ч»</div>
+      <div class="meta-chip">dʒ — слитно, не «д+ж»</div>
+    </div>
+  </div>
+
+  <!-- 11.1 -->
+  <div class="section">
+    <div class="section-eyebrow">11.1</div>
+    <h2>Что такое аффрикаты</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">Начинаются как взрывные, заканчиваются как щелевые — как если бы вы начали произносить [t] или [d], но не закончили взрывом, а перешли в шипение. Всё за одно движение языка.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Глухая</th><th>Звонкая</th></tr></thead>
+      <tbody>
+        <tr><td>tʃ — как в chip</td><td>dʒ — как в just</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout dark"><span class="tag">Похоже на русский</span>Русский [ч] — глухая аффриката, похожая на [tʃ]. Сочетания [дж] как фонемы в русском нет, но есть в словах джаз, джем — только в английском [dʒ] произносится слитно, одним звуком.</div>
+  </div>
+
+  <!-- SOUND CARDS -->
+  <div class="section">
+
+    <div class="cons-card">
+      <div class="cons-head"><div class="cons-badge" style="background:var(--pink);">tʃ</div><div><h3>[tʃ] — глухая постальвеолярная</h3><p>chip, teacher, watch</p><div class="voice-pills"><span class="voice-pill off">Глухой</span><span class="voice-pill on">Аспирация в начале</span></div></div></div>
+      <div class="fusion">
+        <div class="fusion-node"><div class="fusion-circle" style="background:var(--ink);">t</div><div class="fusion-label">Взрыв</div></div>
+        <div class="fusion-plus">+</div>
+        <div class="fusion-node"><div class="fusion-circle" style="background:var(--purple);">ʃ</div><div class="fusion-label">Щель</div></div>
+        <div class="fusion-eq">=</div>
+        <div class="fusion-node"><div class="fusion-result" style="background:var(--pink);">tʃ</div><div class="fusion-label">Один звук</div></div>
+      </div>
+      <div class="steps">
+        <div>Начните с [t] — кончик языка на альвеолах</div>
+        <div>Накопите воздух</div>
+        <div>Вместо полного взрыва — перейдите в щелевой звук, сдвинув язык к постальвеолам</div>
+        <div>Голоса нет</div>
+        <div>В начале ударного слога — добавьте аспирацию, как для [t]</div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Позиция</th><th>Аспирация?</th><th>Пример</th></tr></thead>
+        <tbody>
+          <tr><td>Начало ударного слога</td><td>Да</td><td>chip [tʃʰɪp]</td></tr>
+          <tr><td>Середина слова</td><td>Слабая</td><td>teacher [ˈtiːtʃər]</td></tr>
+          <tr><td>Конец слова</td><td>Нет</td><td>watch [wɒtʃ]</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout blue"><span class="tag">Отличие от русского ч</span>Английский [tʃ] более твёрдый — язык чуть отодвинут назад по сравнению с русским [ч], который слегка смягчён.</div>
+      <details class="acc">
+        <summary><div class="acc-title">Упражнения на [tʃ]</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+        <div class="acc-body">
+          <h4>Слова</h4>chip [tʃʰɪp] · chair [tʃʰɛr] · cheap [tʃʰiːp] · teacher [ˈtiːtʃər] · watch [wɒtʃ] · catch [kætʃ] · match [mætʃ]
+          <h4>Минимальные пары tʃ vs ʃ vs t</h4>chip — ship — tip · cheap — sheep · chop — shop — top · catch — cash — cat
+          <h4>Скороговорки</h4>Cheap chips, cheap chips, cheap chips.<br>The teacher watched the children play chess.<br>Charles chose a chair and checked his watch.
+        </div>
+      </details>
+    </div>
+
+    <div class="cons-card">
+      <div class="cons-head"><div class="cons-badge" style="background:var(--purple-deep);">dʒ</div><div><h3>[dʒ] — звонкая постальвеолярная</h3><p>just, job, bridge</p><div class="voice-pills"><span class="voice-pill on">Звонкий</span><span class="voice-pill off">Аспирации нет</span></div></div></div>
+      <div class="fusion">
+        <div class="fusion-node"><div class="fusion-circle" style="background:var(--ink);">d</div><div class="fusion-label">Взрыв</div></div>
+        <div class="fusion-plus">+</div>
+        <div class="fusion-node"><div class="fusion-circle" style="background:var(--blue);">ʒ</div><div class="fusion-label">Щель</div></div>
+        <div class="fusion-eq">=</div>
+        <div class="fusion-node"><div class="fusion-result" style="background:var(--purple-deep);">dʒ</div><div class="fusion-label">Один звук</div></div>
+      </div>
+      <div class="steps">
+        <div>Начните с [d] — кончик языка на альвеолах</div>
+        <div>Накопите воздух</div>
+        <div>Перейдите в щелевой [ʒ], сдвинув язык к постальвеолам</div>
+        <div>Голосовые связки работают — вибрация в горле</div>
+        <div>Произнесите слитно, это один звук</div>
+      </div>
+      <div class="callout dark"><span class="tag">Не как русское «дж»</span>В русском «дж» — два отдельных звука ([д] + [ж]). В английском [dʒ] — один слитный звук. Не разделяйте его!</div>
+      <details class="acc">
+        <summary><div class="acc-title">Упражнения на [dʒ]</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+        <div class="acc-body">
+          <h4>Слова</h4>just [dʒʌst] · job [dʒɒb] · join [dʒɔɪn] · large [lɑːrdʒ] · bridge [brɪdʒ] · page [peɪdʒ] · orange [ˈɒrɪndʒ]
+          <h4>Минимальные пары dʒ vs d vs j</h4>just — dust · page — paid, pay
+          <h4>Скороговорки</h4>John and Jim just joined the Jazz Club.<br>The giant giraffe jumped over the bridge.<br>George enjoys eating orange jam.
+        </div>
+      </details>
+    </div>
+
+  </div>
+
+  <!-- 11.4 -->
+  <div class="section">
+    <div class="section-eyebrow">11.4</div>
+    <h2>Сравнительная таблица</h2>
+    <div class="section-underline"></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Звук</th><th>Начало</th><th>Конец</th><th>Голос</th><th>Аспирация</th><th>Пример</th></tr></thead>
+      <tbody>
+        <tr><td>tʃ</td><td>t (взрыв)</td><td>ʃ (щель)</td><td>Глухой</td><td>Да (в ударном слоге)</td><td>chip</td></tr>
+        <tr><td>dʒ</td><td>d (взрыв)</td><td>ʒ (щель)</td><td>Звонкий</td><td>Нет</td><td>just</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 11.5 -->
+  <div class="section">
+    <div class="section-eyebrow">11.5</div>
+    <h2>Сводная таблица: глухие/звонкие пары</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">В английском многие согласные образуют пары по звонкости — единственная разница между ними в голосе (вибрации связок).</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Глухой</th><th>Звонкий</th><th>Тип</th></tr></thead>
+      <tbody>
+        <tr><td>p</td><td>b</td><td>Взрывной</td></tr>
+        <tr><td>t</td><td>d</td><td>Взрывной</td></tr>
+        <tr><td>k</td><td>g</td><td>Взрывной</td></tr>
+        <tr><td>f</td><td>v</td><td>Щелевой</td></tr>
+        <tr><td>θ</td><td>ð</td><td>Щелевой</td></tr>
+        <tr><td>s</td><td>z</td><td>Щелевой</td></tr>
+        <tr><td>ʃ</td><td>ʒ</td><td>Щелевой</td></tr>
+        <tr><td>tʃ</td><td>dʒ</td><td>Аффриката</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <!-- 11.6 -->
+  <div class="section">
+    <div class="section-eyebrow">11.6</div>
+    <h2>Практические упражнения</h2>
+    <div class="section-underline"></div>
+
+    <details class="acc">
+      <summary><div class="acc-title">1. Определите звук по описанию</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">Начинается как [t], заканчивается как [ʃ], глухой · начинается как [d], заканчивается как [ʒ], звонкий · глухая аффриката с аспирацией · звонкая аффриката без аспирации.
+        <div class="callout blue" style="margin-top:8px;"><span class="tag">Ответы</span>tʃ, dʒ, tʃ, dʒ</div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">2. Минимальные пары (аффрикаты vs щелевые)</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">tʃ vs ʃ: chip—ship, cheap—sheep, chop—shop, catch—cash<br>dʒ vs ʒ: page—beige</div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">3. Транскрипция</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">chip, chair, cheap, teacher, watch, just, job, join, large, bridge.
+        <div class="callout blue" style="margin-top:8px;"><span class="tag">Ответы</span>tʃʰɪp · tʃʰɛr · tʃʰiːp · ˈtiːtʃər · wɒtʃ · dʒʌst · dʒɒb · dʒɔɪn · lɑːrdʒ · brɪdʒ</div>
+      </div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">4. Слуховое различение</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">chip/ship, cheap/sheep, chop/shop, catch/cash, just/dust.</div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">5. Аффрикаты в предложениях</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">The teacher watched the children play chess.<br>John and Jim just joined the Jazz Club.<br>Choose a chair and check your watch.<br>The orange juice is in the fridge.</div>
+    </details>
+    <details class="acc">
+      <summary><div class="acc-title">6. Спонтанный пересказ: поход в магазин</div><svg class="acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></summary>
+      <div class="acc-body">За 30–60 секунд опиши своими словами недавний поход в магазин или на работу, используя минимум 4 слова урока: chair, watch, job, just, large. Не готовь текст заранее — говори спонтанно, следи, чтобы [dʒ] звучал слитно, одним звуком.
+        <div class="callout yellow" style="margin-top:8px;"><span class="tag">Ориентир</span>«I just went to the shop. I bought a large bag and checked my watch — I was late for my job!» — придумай свой вариант, это только пример структуры.</div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 11.7 -->
+  <div class="cta-band">
+    <h3>Домашнее задание</h3>
+    <ul class="checklist">
+      <li>Выучить обе аффрикаты, тренировка перед зеркалом</li>
+      <li>Записать произношение chip, chair, teacher, watch, just, job, join, large, bridge — сравнить с образцом</li>
+      <li>Тренировать различие tʃ и ʃ: chip vs ship, cheap vs sheep</li>
+      <li>Тренировать [dʒ] слитно — не разделять на [д] и [ж]</li>
+      <li>Прочитать все скороговорки</li>
+    </ul>
+  </div>
+
+  <!-- 11.8-11.9 -->
+  <div class="section">
+    <div class="section-eyebrow">11.8 — 11.9</div>
+    <h2>Контрольные вопросы</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">Тапните вопрос, чтобы увидеть ответ.</p>
+
+    <details class="qa-acc"><summary><div class="qa-num">1</div><div class="qa-title">Что такое аффрикаты?</div></summary><div class="qa-body">Сложные согласные, начинающиеся как взрывные и заканчивающиеся как щелевые, произносимые как один звук.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">2</div><div class="qa-title">Какие звуки аффрикаты в английском?</div></summary><div class="qa-body">2: глухая tʃ и звонкая dʒ.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">3</div><div class="qa-title">Чем английский [tʃ] отличается от русского [ч]?</div></summary><div class="qa-body">Более твёрдый, язык чуть отодвинут назад; есть аспирация в начале ударного слога.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">4</div><div class="qa-title">Чем [dʒ] отличается от русского «дж»?</div></summary><div class="qa-body">Русское «дж» — два звука. Английский [dʒ] — один слитный звук.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">5</div><div class="qa-title">В каких позициях [tʃ] с аспирацией?</div></summary><div class="qa-body">В начале ударного слога (chip, chair). В середине и конце — слабая или отсутствует.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">6</div><div class="qa-title">Какая аффриката звонкая?</div></summary><div class="qa-body">dʒ.</div></details>
+    <details class="qa-acc"><summary><div class="qa-num">7</div><div class="qa-title">Какая аффриката глухая?</div></summary><div class="qa-body">tʃ.</div></details>
+  </div>
+
+  <!-- SOUND IN FLOW -->
+  <div class="section">
+    <div class="section-eyebrow">Бонус</div>
+    <h2>Звук в потоке речи</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">На стыке слов tʃ и dʒ ведут себя как единый звук с соседним словом — не разрывайте их паузой, даже если по написанию это конец одного слова и начало другого.</p>
+    <div class="callout dark"><span class="tag">Пример</span>Watch out! — [wɒtʃ aʊt] произносится слитно, [tʃ] сохраняет свою твёрдость перед гласной, без дополнительного разделения между словами.</div>
+  </div>
+
+  <!-- ПЕРЕХОД -->
+  <div class="section">
+    <div class="section-eyebrow">Дальше</div>
+    <h2>Переход к уроку 12</h2>
+    <div class="section-underline"></div>
+    <p class="body-text">В следующем уроке — носовые согласные: [m], [n] и [ŋ] (самый трудный для русских — этого звука нет в русском языке).</p>
+    <div class="callout yellow"><span class="tag">Домашнее задание к уроку 12</span>Потренируйтесь произносить sing, long, thing. Почувствуйте, как задняя часть языка поднимается к мягкому нёбу.</div>
+  </div>
+
+  <div class="lesson-nav">
+    <a class="prev" href="langust-phonics-lesson-10.html">← Урок 10</a>
+    <a class="next" href="langust-phonics-lesson-12.html">Урок 12 →</a>
+  </div>
+
+</div>
+
+<style>
+  .say-btn{background:none; border:none; padding:0; margin:0; font:inherit; font-weight:800; color:var(--purple-deep); cursor:pointer; text-decoration:underline dotted; text-underline-offset:2px;}
+  .say-btn:active{color:var(--pink-deep);}
+</style>
+<script>
+(function(){
+  function speakWord(w){
+    if(!('speechSynthesis' in window)) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(w);
+      u.lang = 'en-US';
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  window.speakWord = speakWord;
+  function enhance(){
+    document.querySelectorAll('.acc-body').forEach(function(el){
+      el.innerHTML = el.innerHTML.replace(/([A-Za-zʼ]{2,})(\s*\[[^\]<>]+\])/g, function(m, word, ipa){
+        var safe = word.replace(/'/g, "\\'");
+        return '<button type="button" class="say-btn" onclick="speakWord(\'' + safe + '\')">\uD83D\uDD0A ' + word + '</button>' + ipa;
+      });
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', enhance);
+  }else{
+    enhance();
+  }
+})();
+</script>
+</body>
+</html>
